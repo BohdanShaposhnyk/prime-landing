@@ -33,8 +33,15 @@
     "segmented": "Segmented control"
   },
   "seo": {
-    "title": "Prime Warsaw — gaming, karaoke, cinema, hookah, bar",
+    "title": "Prime Warsaw and Wrocław — gaming, karaoke, cinema, hookah, bar",
     "description": "Prime Warsaw is a gaming lounge, cinema, karaoke, hookah, and bar in Warsaw and Wrocław. Visit Prime Mennica, Prime Mokotów, or Prime Wrocław tonight."
+  },
+  "notFound": {
+    "title": "Page not found — Prime",
+    "code": "404",
+    "heading": "This page is not here",
+    "support": "The address does not match a page on Prime.",
+    "home": "Back to Prime"
   },
   "nav": {
     "zones": "Zones",

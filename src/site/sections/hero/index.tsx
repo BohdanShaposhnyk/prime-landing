@@ -36,7 +36,7 @@ export default function HeroV2() {
   return (
     <section
       ref={rootRef}
-      aria-labelledby="cs-hero-v2-brand"
+      aria-labelledby="cs-hero-heading"
       id="cs-nav-hero"
       data-scroll="split-hold"
       data-scene="hero"
@@ -60,7 +60,7 @@ export default function HeroV2() {
             <MaskedHeading
               id="cs-hero-v2-brand"
               text={t('hero.mark')}
-              tag="h1"
+              tag="p"
               mediaType="video"
               src={heroReel.src}
               poster={heroReel.poster}
@@ -87,7 +87,7 @@ export default function HeroV2() {
           style={{ ...vignetteVars(VIGNETTE_FROM), background: VIGNETTE_BG }}
         />
         <div aria-hidden className="cs-hero-veil pointer-events-none absolute inset-0 z-[15] bg-black" />
-        {copyReady ? <HeroCopy /> : null}
+        <HeroCopy shown={copyReady} />
       </div>
     </section>
   )

@@ -18,6 +18,7 @@ export interface SplitTextProps {
   threshold?: number;
   rootMargin?: string;
   tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span';
+  id?: string;
   textAlign?: React.CSSProperties['textAlign'];
   onLetterAnimationComplete?: () => void;
 }
@@ -34,10 +35,11 @@ const SplitText: React.FC<SplitTextProps> = ({
   threshold = 0.1,
   rootMargin = '-100px',
   tag = 'p',
+  id,
   textAlign = 'center',
   onLetterAnimationComplete
 }) => {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const animationCompletedRef = useRef(false);
   const onCompleteRef = useRef(onLetterAnimationComplete);
   const [fontsLoaded, setFontsLoaded] = useState(
@@ -171,7 +173,7 @@ const SplitText: React.FC<SplitTextProps> = ({
     const Tag = tag || 'p';
 
     return (
-      <Tag ref={ref} style={style} className={classes}>
+      <Tag ref={ref as React.Ref<HTMLHeadingElement>} id={id} style={style} className={classes}>
         {text}
       </Tag>
     );

@@ -1,6 +1,6 @@
 /** Crawlable head for https://primelounge.club/. Injected into index.html by Vite. */
 
-import { t } from '../copy/translate.ts'
+import { questionIds, t } from '../copy/translate.ts'
 
 export const SITE_ORIGIN = 'https://primelounge.club'
 export const SITE_URL = `${SITE_ORIGIN}/`
@@ -13,6 +13,8 @@ export const COMPANY_NIP = '5273090507'
 export const COMPANY_VAT_ID = `PL${COMPANY_NIP}`
 
 const ORGANIZATION_ID = `${SITE_URL}#organization`
+const WEBSITE_ID = `${SITE_URL}#website`
+const SITE_NAME = 'Prime'
 
 export const INSTAGRAMS = [
   {
@@ -127,6 +129,10 @@ function attr(value: string) {
     .replaceAll('<', '&lt;')
 }
 
+function plain(value: string) {
+  return value.replace(/<\/?(?:em|booking)>/g, '')
+}
+
 function structuredData() {
   return {
     '@context': 'https://schema.org',
@@ -139,6 +145,26 @@ function structuredData() {
         logo: `${SITE_ORIGIN}/logo.png`,
         vatID: COMPANY_VAT_ID,
         sameAs: SAME_AS,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        publisher: { '@id': ORGANIZATION_ID },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}#faq`,
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: questionIds.map((id) => ({
+          '@type': 'Question',
+          name: t(`questions.${id}.q`),
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: plain(t(`questions.${id}.a`)),
+          },
+        })),
       },
       ...SEO_VENUES.map((venue) => ({
         '@type': 'EntertainmentBusiness',
@@ -179,6 +205,7 @@ export function headMarkup() {
     `<meta name="robots" content="index, follow" />`,
     `<link rel="canonical" href="${SITE_URL}" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${attr(SITE_NAME)}" />`,
     `<meta property="og:url" content="${SITE_URL}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,

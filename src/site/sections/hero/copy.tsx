@@ -8,7 +8,7 @@ import { useGoldShine } from '../../hooks/gold-shine'
 import { usePrefersReducedMotion } from '../../hooks/media'
 import { kickerClass, lockupClass, lockupToSupportClass, supportClass } from '../../lib/palette'
 
-export function HeroCopy() {
+export function HeroCopy({ shown = true }: { shown?: boolean }) {
   const { t } = useTranslation()
   const copyRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
@@ -17,7 +17,7 @@ export function HeroCopy() {
   useGSAP(
     () => {
       const root = copyRef.current
-      if (!root || reduced) return
+      if (!root || reduced || !shown) return
       const extras = root.querySelectorAll<HTMLElement>('[data-hero-extra]')
       if (!extras.length) return
       gsap.fromTo(
@@ -33,7 +33,7 @@ export function HeroCopy() {
         },
       )
     },
-    { scope: copyRef, dependencies: [reduced] },
+    { scope: copyRef, dependencies: [reduced, shown] },
   )
 
   const quiet = reduced ? '' : 'opacity-0'
@@ -43,42 +43,49 @@ export function HeroCopy() {
       ref={copyRef}
       className={`pointer-events-none absolute bottom-[max(6rem,env(safe-area-inset-bottom))] left-1/2 z-20 w-[min(92vw,40rem)] -translate-x-1/2 px-4 sm:bottom-[max(3rem,env(safe-area-inset-bottom))]${goldLive ? ' cs-gold-live' : ''}`}
     >
-      <div className="cs-hero-copy relative flex flex-col items-center text-center">
-        <TypeScrim />
-        <p
-          data-hero-extra=""
-          className={`mb-3 sm:mb-4 ${kickerClass} ${quiet}`}
-        >
-          {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
-          {t('hero.kickerTail')}
-        </p>
-        <SplitText
-          text={t('hero.heading')}
-          splitType="words"
-          tag="p"
-          textAlign="center"
-          delay={90}
-          duration={0.85}
-          ease="power3.out"
-          from={{ opacity: 0, y: 36 }}
-          to={{ opacity: 1, y: 0 }}
-          threshold={0}
-          rootMargin="0px"
-          className={`${lockupClass} cs-gold-last`}
-        />
-        <p
-          data-hero-extra=""
-          className={`${lockupToSupportClass} max-w-[36rem] ${supportClass} ${quiet}`}
-        >
-          {t('hero.support')}
-        </p>
-        <div
-          data-hero-extra=""
-          className={`pointer-events-auto mt-6 sm:mt-8 ${quiet}`}
-        >
-          <BookNightButton />
+      {shown ? (
+        <div className="cs-hero-copy relative flex flex-col items-center text-center">
+          <TypeScrim />
+          <p
+            data-hero-extra=""
+            className={`mb-3 sm:mb-4 ${kickerClass} ${quiet}`}
+          >
+            {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
+            {t('hero.kickerTail')}
+          </p>
+          <SplitText
+            text={t('hero.heading')}
+            splitType="words"
+            tag="h1"
+            id="cs-hero-heading"
+            textAlign="center"
+            delay={90}
+            duration={0.85}
+            ease="power3.out"
+            from={{ opacity: 0, y: 36 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0}
+            rootMargin="0px"
+            className={`${lockupClass} cs-gold-last`}
+          />
+          <p
+            data-hero-extra=""
+            className={`${lockupToSupportClass} max-w-[36rem] ${supportClass} ${quiet}`}
+          >
+            {t('hero.support')}
+          </p>
+          <div
+            data-hero-extra=""
+            className={`pointer-events-auto mt-6 sm:mt-8 ${quiet}`}
+          >
+            <BookNightButton />
+          </div>
         </div>
-      </div>
+      ) : (
+        <h1 id="cs-hero-heading" className={`${lockupClass} cs-gold-last opacity-0`}>
+          {t('hero.heading')}
+        </h1>
+      )}
     </div>
   )
 }
