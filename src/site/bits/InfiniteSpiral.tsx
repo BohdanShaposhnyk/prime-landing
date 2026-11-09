@@ -28,11 +28,16 @@ export interface InfiniteSpiralProps {
   cardTilt?: number;
   cardRadius?: number;
   centerScale?: number;
+  /** Card steps for focus to fall from 1 to 0. Defaults to 65% of one turn. */
+  focusReach?: number;
   edgeFade?: number;
   edgeBlur?: number;
   pauseOnHover?: boolean;
   imageFit?: CSSProperties['objectFit'];
+  /** Grayscale once focus hits 0. The front card stays in color. */
   grayscale?: number;
+  /** Brightness once focus hits 0. The front card stays at full light. */
+  brightness?: number;
   className?: string;
   /** When set, the helix follows this value (card index) instead of auto / window-scroll. */
   drivenProgressRef?: RefObject<number>;
@@ -47,6 +52,15 @@ const smoothstep = (min: number, max: number, value: number) => {
   const x = clamp((value - min) / (max - min || 1), 0, 1);
   return x * x * (3 - 2 * x);
 };
+
+/** One filter pass. Identity stays `none` so the front card is not a filtered layer. */
+function cardFilter(level: number, gray: number, blur: number) {
+  let filter = '';
+  if (level < 0.999) filter += `brightness(${level.toFixed(3)})`;
+  if (gray > 0.001) filter += `${filter ? ' ' : ''}grayscale(${gray.toFixed(3)})`;
+  if (blur > 0.01) filter += `${filter ? ' ' : ''}blur(${blur.toFixed(2)}px)`;
+  return filter || 'none';
+}
 
 /** Perspective scale clamp. The front card is the larger of these. */
 const DEPTH_MIN = 0.72;
@@ -67,11 +81,13 @@ const InfiniteSpiral = ({
   cardTilt = 0,
   cardRadius = 10,
   centerScale = 1.2,
+  focusReach,
   edgeFade = 0.3,
   edgeBlur = 6,
   pauseOnHover = true,
   imageFit = 'cover',
   grayscale = 0,
+  brightness = 1,
   className = '',
   drivenProgressRef,
   finite = false
@@ -169,6 +185,9 @@ const InfiniteSpiral = ({
       const responsiveRadius = Math.min(radius, Math.max(72, width * 0.36)) * fit;
       const fadeStart = clamp(1 - edgeFade, 0, 0.98);
       const turnSize = Math.max(cardsPerTurn, 1);
+      const reach = Math.max(focusReach ?? turnSize * 0.65, 0.01);
+      const grayAmount = clamp(grayscale, 0, 1);
+      const dim = 1 - clamp(brightness, 0, 1);
       if (rasterChanged) {
         paintedRaster = rasterScale;
         root.style.setProperty('--spiral-width', `${cardWidth * rasterScale}px`);
@@ -183,7 +202,7 @@ const InfiniteSpiral = ({
         const offStack = finite && Math.abs(offset) >= Math.max(half, 1);
         const edge = Math.min(Math.abs(offset) / Math.max(half, 1), 1);
         const opacity = offStack ? 0 : 1 - smoothstep(fadeStart, 1, edge);
-        const focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
+        const focus = 1 - Math.min(Math.abs(offset) / reach, 1);
         const scale = (1 + (centerScale - 1) * focus) * fit;
         const angle = offset * (360 / turnSize) + rotation;
         const angleRadians = (angle * Math.PI) / 180;
@@ -192,6 +211,7 @@ const InfiniteSpiral = ({
         const depthScale = clamp(perspective / Math.max(perspective - z, 1), DEPTH_MIN, DEPTH_MAX);
         const visualScale = scale * depthScale;
         const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
+        const recede = 1 - focus;
         const blur = edgeBlur * smoothstep(0.35, 1, edge);
         if (rasterChanged) {
           card.style.borderWidth = `${rasterScale}px`;
@@ -199,7 +219,7 @@ const InfiniteSpiral = ({
         }
         card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale / rasterScale})`;
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
+        card.style.filter = cardFilter(1 - dim * recede, grayAmount * recede, blur);
         card.style.zIndex = String(Math.round(depth * 100000) + index);
         card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
       });
@@ -277,9 +297,12 @@ const InfiniteSpiral = ({
     rotation,
     cardTilt,
     centerScale,
+    focusReach,
     cardRadius,
     edgeFade,
     edgeBlur,
+    grayscale,
+    brightness,
     pauseOnHover,
     drivenProgressRef,
     finite
@@ -310,8 +333,7 @@ const InfiniteSpiral = ({
   const imageStyle: CSSProperties = {
     maxWidth: 'none',
     maxHeight: 'none',
-    objectFit: imageFit,
-    filter: `grayscale(${Math.min(1, Math.max(0, grayscale))})`
+    objectFit: imageFit
   };
 
   const itemClassName =
