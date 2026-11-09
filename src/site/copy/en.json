@@ -8,7 +8,7 @@
     "birthdayAmount": "300",
     "studentRate": "33%",
     "currency": "zł",
-    "hours": "16:00–03:00"
+    "hours": "16:00-03:00"
   },
   "common": {
     "bookNight": "Book a night",
