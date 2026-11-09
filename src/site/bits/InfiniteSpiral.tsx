@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { useLayoutEffect, useMemo, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { t } from '@/site/copy/translate';
 import { intersectsSnapPort, observeSnapPort, snapScrollRoot } from '@/site/hooks/snap-in-view';
 import { clamp } from '@/site/lib/math';
@@ -48,6 +48,10 @@ const smoothstep = (min: number, max: number, value: number) => {
   return x * x * (3 - 2 * x);
 };
 
+/** Perspective scale clamp. The front card is the larger of these. */
+const DEPTH_MIN = 0.72;
+const DEPTH_MAX = 1.45;
+
 const InfiniteSpiral = ({
   items = [],
   speed = 0.55,
@@ -93,13 +97,14 @@ const InfiniteSpiral = ({
     [items]
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || normalizedItems.length === 0) return;
 
     let frameId = 0;
     let previousTime = performance.now();
     let paintedProgress = Number.NaN;
+    let paintedRaster = 0;
     let bounds = root.getBoundingClientRect();
     const driven = Boolean(drivenProgressRef);
     const scrollEnabled = !driven && (animationMode === 'scroll' || animationMode === 'all');
@@ -112,13 +117,13 @@ const InfiniteSpiral = ({
     let lastScrollY = window.scrollY;
     const resizeObserver = new ResizeObserver(() => {
       bounds = root.getBoundingClientRect();
+      kick();
     });
-    resizeObserver.observe(root);
     let tabVisible = document.visibilityState !== 'hidden';
     visibleRef.current = intersectsSnapPort(root);
 
-    const render = (time: number) => {
-      if (!visibleRef.current || !tabVisible) {
+    const render = (time: number, force = false) => {
+      if (!force && (!visibleRef.current || !tabVisible)) {
         frameId = 0;
         return;
       }
@@ -146,7 +151,14 @@ const InfiniteSpiral = ({
       const gap = Math.abs(targetProgressRef.current - progressRef.current);
       const autoMoving = Math.abs(autoSpeedRef.current) > 0.0001;
       const moving = gap > 0.001 || autoMoving || draggingRef.current;
-      if (!moving && Math.abs(progressRef.current - paintedProgress) < 0.0005) {
+      const width = Math.max(bounds.width, 1);
+      const height = Math.max(bounds.height, 1);
+      const fit = Math.min(1, width / (cardWidth * 2.8), height / (cardHeight * 2.35));
+      // Layout box is the largest size a card reaches. Transform scale stays ≤ 1,
+      // so the browser never stretches a small texture up to the front card.
+      const rasterScale = fit * Math.max(1, centerScale) * DEPTH_MAX;
+      const rasterChanged = Math.abs(rasterScale - paintedRaster) > 0.001;
+      if (!moving && !rasterChanged && Math.abs(progressRef.current - paintedProgress) < 0.0005) {
         frameId = 0;
         return;
       }
@@ -154,12 +166,15 @@ const InfiniteSpiral = ({
 
       const count = normalizedItems.length;
       const half = count / 2;
-      const width = Math.max(bounds.width, 1);
-      const height = Math.max(bounds.height, 1);
-      const fit = Math.min(1, width / (cardWidth * 2.8), height / (cardHeight * 2.35));
       const responsiveRadius = Math.min(radius, Math.max(72, width * 0.36)) * fit;
       const fadeStart = clamp(1 - edgeFade, 0, 0.98);
       const turnSize = Math.max(cardsPerTurn, 1);
+      if (rasterChanged) {
+        paintedRaster = rasterScale;
+        root.style.setProperty('--spiral-width', `${cardWidth * rasterScale}px`);
+        root.style.setProperty('--spiral-height', `${cardHeight * rasterScale}px`);
+        root.style.setProperty('--spiral-radius', `${cardRadius * rasterScale}px`);
+      }
 
       cardRefs.current.forEach((card, index) => {
         if (!card) return;
@@ -174,17 +189,21 @@ const InfiniteSpiral = ({
         const angleRadians = (angle * Math.PI) / 180;
         const x = Math.sin(angleRadians) * responsiveRadius;
         const z = Math.cos(angleRadians) * responsiveRadius;
-        const depthScale = clamp(perspective / Math.max(perspective - z, 1), 0.72, 1.45);
+        const depthScale = clamp(perspective / Math.max(perspective - z, 1), DEPTH_MIN, DEPTH_MAX);
         const visualScale = scale * depthScale;
         const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
         const blur = edgeBlur * smoothstep(0.35, 1, edge);
-        card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale})`;
+        if (rasterChanged) {
+          card.style.borderWidth = `${rasterScale}px`;
+          card.style.boxShadow = `0 ${14 * rasterScale}px ${38 * rasterScale}px rgba(8,6,18,0.2)`;
+        }
+        card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale / rasterScale})`;
         card.style.opacity = opacity.toFixed(3);
         card.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
         card.style.zIndex = String(Math.round(depth * 100000) + index);
         card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
       });
-      if (!moving) {
+      if (!moving || !visibleRef.current || !tabVisible) {
         frameId = 0;
         return;
       }
@@ -196,6 +215,7 @@ const InfiniteSpiral = ({
       previousTime = performance.now();
       frameId = requestAnimationFrame(render);
     };
+    resizeObserver.observe(root);
 
     const stopWatch = observeSnapPort(root, hit => {
       visibleRef.current = hit;
@@ -235,7 +255,7 @@ const InfiniteSpiral = ({
     const scroller: EventTarget = snapScrollRoot(root) ?? window;
     scroller.addEventListener('scroll', handleScroll, { passive: true });
 
-    if (visibleRef.current) kick();
+    render(performance.now(), true);
     return () => {
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
@@ -257,6 +277,7 @@ const InfiniteSpiral = ({
     rotation,
     cardTilt,
     centerScale,
+    cardRadius,
     edgeFade,
     edgeBlur,
     pauseOnHover,
@@ -266,9 +287,6 @@ const InfiniteSpiral = ({
 
   const rootStyle = {
     perspective: `${perspective}px`,
-    '--spiral-width': `${cardWidth}px`,
-    '--spiral-height': `${cardHeight}px`,
-    '--spiral-radius': `${cardRadius}px`,
     cursor: animationMode === 'drag' || animationMode === 'all' ? 'grab' : 'default',
     touchAction: animationMode === 'drag' || animationMode === 'all' ? 'pan-x' : 'auto',
     userSelect: animationMode === 'drag' || animationMode === 'all' ? 'none' : 'auto'
@@ -289,10 +307,7 @@ const InfiniteSpiral = ({
     cardRefs.current[index] = node;
   };
 
-  const cardStyle: CSSProperties = { width: cardWidth, height: cardHeight, borderRadius: cardRadius };
   const imageStyle: CSSProperties = {
-    width: cardWidth,
-    height: cardHeight,
     maxWidth: 'none',
     maxHeight: 'none',
     objectFit: imageFit,
@@ -356,7 +371,6 @@ const InfiniteSpiral = ({
               key={item.id ?? `${item.src}-${index}`}
               ref={setCardRef(index)}
               className={itemClassName}
-              style={cardStyle}
               href={item.href}
               target={item.target}
               rel={item.target === '_blank' ? 'noreferrer' : undefined}
@@ -370,7 +384,6 @@ const InfiniteSpiral = ({
               key={item.id ?? `${item.src}-${index}`}
               ref={setCardRef(index)}
               className={itemClassName}
-              style={cardStyle}
               role="listitem"
               aria-label={item.label ?? item.alt}
             >
