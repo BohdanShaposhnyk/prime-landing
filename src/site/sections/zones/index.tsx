@@ -56,9 +56,16 @@ export default function Zones() {
         <FilmGrain className="pointer-events-none absolute inset-0 z-[1] mix-blend-soft-light opacity-[0.14]" />
         <div aria-hidden className={sceneVeilClass} />
 
-        <h2 id="cs-zones-title" className="sr-only">
-          {t('zones.srHeading')}
-        </h2>
+        <div className="sr-only">
+          <h2 id="cs-zones-title">{t('zones.srHeading')}</h2>
+          <ul>
+            {CARDS.map((item) => (
+              <li key={item.id}>
+                {item.word}. {item.line}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="cs-px-copy pointer-events-none absolute bottom-[max(2.5rem,env(safe-area-inset-bottom))] left-[5%] z-30 w-[min(20rem,86vw)] sm:bottom-[12%] sm:left-[6%] sm:w-[min(88vw,36rem)]">
           <TypeScrim />
           <div aria-live="polite">

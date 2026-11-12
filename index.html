@@ -4,9 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
+    <style>
+      #cs-index {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+    </style>
+    <noscript>
+      <style>
+        #cs-index {
+          position: static;
+          width: auto;
+          height: auto;
+          margin: 0;
+          overflow: visible;
+          clip: auto;
+          clip-path: none;
+          pointer-events: auto;
+          white-space: normal;
+          color: #f4f7ff;
+          background: #000;
+          font: 18px/1.5 Georgia, serif;
+          padding: 1.5rem 1.25rem;
+        }
+        #cs-index h1,
+        #cs-index h2,
+        #cs-index h3 {
+          font-family: Impact, sans-serif;
+          line-height: 1.1;
+        }
+        #cs-index a {
+          color: #e2c56b;
+        }
+      </style>
+    </noscript>
     <!--prime-seo-->
   </head>
   <body>
+    <div id="cs-index"><!--prime-crawl--></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

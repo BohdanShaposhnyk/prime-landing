@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { assertCrawlMarkup, crawlMarkup } from './src/site/lib/crawl.ts'
 import { notFoundHtml } from './src/site/lib/not-found.ts'
 import { headMarkup } from './src/site/lib/seo.ts'
 
@@ -17,6 +18,21 @@ const NOT_FOUND_FONTS = [
 
 function fontPath(spec: string) {
   return path.join(rootDir, 'node_modules', spec)
+}
+
+/** Same sentences as the page, written into the file the host serves. */
+function primeCrawl(): Plugin {
+  return {
+    name: 'prime-crawl',
+    transformIndexHtml(html) {
+      if (!html.includes('<!--prime-crawl-->')) {
+        throw new Error('index.html is missing <!--prime-crawl-->')
+      }
+      const next = html.replace('<!--prime-crawl-->', crawlMarkup())
+      assertCrawlMarkup(next)
+      return next
+    },
+  }
 }
 
 function primeSeo(): Plugin {
@@ -70,7 +86,7 @@ function primeNotFound(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), primeSeo(), primeNotFound()],
+  plugins: [react(), tailwindcss(), primeSeo(), primeCrawl(), primeNotFound()],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),

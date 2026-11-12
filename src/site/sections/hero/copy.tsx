@@ -82,9 +82,18 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
           </div>
         </div>
       ) : (
-        <h1 id="cs-hero-heading" className={`${lockupClass} cs-gold-last opacity-0`}>
-          {t('hero.heading')}
-        </h1>
+        <div className="cs-hero-copy relative flex flex-col items-center text-center">
+          <p className={`mb-3 sm:mb-4 ${kickerClass} opacity-0`}>
+            {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
+            {t('hero.kickerTail')}
+          </p>
+          <h1 id="cs-hero-heading" className={`${lockupClass} cs-gold-last opacity-0`}>
+            {t('hero.heading')}
+          </h1>
+          <p className={`${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
+            {t('hero.support')}
+          </p>
+        </div>
       )}
     </div>
   )

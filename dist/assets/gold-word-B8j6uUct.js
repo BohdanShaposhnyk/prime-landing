@@ -1,1 +1,0 @@
-import{D as e,S as t,k as n}from"./media-Cil0bYH8.js";import{f as r}from"./index-yvxk6kis.js";var i=n(e(),1),a=t();function o({children:e,block:t=!1,className:n=``}){let o=(0,i.useRef)(null),s=r(o);return(0,a.jsx)(`span`,{ref:o,className:`cs-gold-word${t?` cs-gold-word-block`:``}${s?` cs-gold-live`:``}${n?` ${n}`:``}`,children:e})}export{o as t};

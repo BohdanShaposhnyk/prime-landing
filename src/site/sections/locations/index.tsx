@@ -80,6 +80,13 @@ export default function Locations() {
       data-scene="locations"
       className="cs-scene relative overflow-clip bg-[var(--cs-pitch)]"
     >
+      <ul className="sr-only">
+        {LOCATIONS.map((item) => (
+          <li key={item.id}>
+            {item.venue.title}. {item.venue.address}. {item.venue.phoneLabel}
+          </li>
+        ))}
+      </ul>
       <LocationFrame
           venues={LOCATIONS.map((item) => item.venue)}
           index={index}
