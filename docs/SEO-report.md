@@ -113,7 +113,7 @@ Tell the auditor when it resolves so they can press verify.
 ## Additional
 
 1. **Booking leaves the site — skipped.** `https://prime.booking.enes.tech/` is the booking system.
-2. **A page per venue — skipped.** New site structure. The auditor still owes a content plan.
+2. **A page per venue — skipped.** New site structure. The auditor still owes a content plan. How those URLs fit this one-page site is `docs/venue-pages.md`.
 3. **Polish — skipped.** The site stays English until a second language is asked for.
 4. **Service URLs — skipped.** No `/karaoke`, `/cinema`, `/gaming`, `/bar`, or `/menu` in this pass.
 5. **Empty view-source — skipped as a prerender project.** Google runs JavaScript. The `h1` is in the first render, and the FAQ is also in the static JSON-LD.

@@ -42,4 +42,4 @@ Atmosphere (`src/site/sections/atmosphere`) is the masonry after questions.
 
 Reviews (`src/site/sections/scene-reviews`) is the Google review strip after locations. The header and footer label it Reviews.
 
-Franchise opens a Gmail draft from the basement. The address (`franchise@premiumlounge.club`) sits under the band and copies on click.
+Franchise opens a Gmail draft from the basement. The address (`franchise@primelounge.club`) sits under the band and copies on click.
