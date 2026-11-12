@@ -1,2 +1,3 @@
 RewriteEngine On
 RewriteRule ^index\.html/?$ https://primelounge.club/? [R=301,L]
+ErrorDocument 404 /404.html
