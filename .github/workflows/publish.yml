@@ -24,11 +24,16 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: |
+          mkdir staging
+          cp -a dist staging/dist
+          cp -a img staging/img
+          cp -a src/site/copy staging/copy
 
       - name: Publish dist to deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: dist
+          folder: staging
           branch: deploy
           clean: true
           force: false
