@@ -27,7 +27,7 @@ jobs:
       - run: |
           mkdir staging
           cp -a dist staging/dist
-          cp -a img staging/img
+          cp -a img staging/dist/img
           cp -a src/site/copy staging/copy
 
       - name: Publish dist to deploy
