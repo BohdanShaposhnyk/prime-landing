@@ -48,15 +48,21 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
           <TypeScrim />
           <p
             data-hero-extra=""
-            className={`mb-3 sm:mb-4 ${kickerClass} ${quiet}`}
+            className={`order-1 mb-3 sm:mb-4 ${kickerClass} ${quiet}`}
           >
             {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
             {t('hero.kickerTail')}
           </p>
+          <h1
+            data-hero-extra=""
+            className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} ${quiet}`}
+          >
+            {t('hero.support')}
+          </h1>
           <SplitText
             text={t('hero.heading')}
             splitType="words"
-            tag="h1"
+            tag="h2"
             id="cs-hero-heading"
             textAlign="center"
             delay={90}
@@ -66,33 +72,27 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
             to={{ opacity: 1, y: 0 }}
             threshold={0}
             rootMargin="0px"
-            className={`${lockupClass} cs-gold-last`}
+            className={`order-2 ${lockupClass} cs-gold-last`}
           />
-          <p
-            data-hero-extra=""
-            className={`${lockupToSupportClass} max-w-[36rem] ${supportClass} ${quiet}`}
-          >
-            {t('hero.support')}
-          </p>
           <div
             data-hero-extra=""
-            className={`pointer-events-auto mt-6 sm:mt-8 ${quiet}`}
+            className={`pointer-events-auto order-4 mt-6 sm:mt-8 ${quiet}`}
           >
             <BookNightButton />
           </div>
         </div>
       ) : (
         <div className="cs-hero-copy relative flex flex-col items-center text-center">
-          <p className={`mb-3 sm:mb-4 ${kickerClass} opacity-0`}>
+          <p className={`order-1 mb-3 sm:mb-4 ${kickerClass} opacity-0`}>
             {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
             {t('hero.kickerTail')}
           </p>
-          <h1 id="cs-hero-heading" className={`${lockupClass} cs-gold-last opacity-0`}>
-            {t('hero.heading')}
-          </h1>
-          <p className={`${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
+          <h1 className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
             {t('hero.support')}
-          </p>
+          </h1>
+          <h2 id="cs-hero-heading" className={`order-2 ${lockupClass} cs-gold-last opacity-0`}>
+            {t('hero.heading')}
+          </h2>
         </div>
       )}
     </div>

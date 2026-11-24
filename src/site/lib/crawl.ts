@@ -38,7 +38,7 @@ function el(tag: string, body: string) {
   return `<${tag}>${body}</${tag}>`
 }
 
-export function crawlMarkup(pageHeading: 'h1' | 'p' = 'h1') {
+export function crawlMarkup() {
   const zoneIds = t('zones.order') as readonly (keyof Catalog['zones']['cards'])[]
   const zones = zoneIds
     .map((id) => el('li', `${esc(t(`zones.cards.${id}.word`))}. ${esc(t(`zones.cards.${id}.line`))}`))
@@ -113,8 +113,8 @@ export function crawlMarkup(pageHeading: 'h1' | 'p' = 'h1') {
       'p',
       `${esc(t('hero.kickerLead'))} ${esc(t('hero.kickerMark'))} ${esc(t('hero.kickerTail'))}`,
     ),
-    el(pageHeading, esc(t('hero.heading'))),
-    el('p', esc(t('hero.support'))),
+    el('h1', esc(t('hero.support'))),
+    el('h2', esc(t('hero.heading'))),
     el('p', esc(t('hero.mark'))),
     el('p', esc(t('common.bookNight'))),
     '</header>',
@@ -195,7 +195,7 @@ export function assertCrawlMarkup(html: string) {
     'SENET is the partner app',
     t('basement.franchiseMail'),
   ]
-  const missing = required.filter((phrase) => phrase && !html.includes(phrase))
+  const missing = required.filter((phrase) => phrase && !html.includes(esc(phrase)))
   if (missing.length) {
     throw new Error(`Crawlable HTML is missing: ${missing.join(' | ')}`)
   }
