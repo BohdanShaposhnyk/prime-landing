@@ -33,8 +33,8 @@
     "segmented": "Segmented control"
   },
   "seo": {
-    "title": "Prime Lounge - Gaming, Karaoke, Cinema & Hookah Bar — Warsaw, Wrocław",
-    "description": "Discover Prime Lounge in Warsaw (Mennica, Mokotów) & Wrocław. Enjoy gaming PCs & PS5, karaoke, private cinema rooms, and hookah bar. Visit us tonight!"
+    "title": "Prime Lounge - Gaming, Karaoke, Cinema & a bar — Warsaw, Wrocław",
+    "description": "Discover Prime Lounge in Warsaw (Mennica, Mokotów) & Wrocław. Enjoy gaming PCs & PS5, karaoke, private cinema rooms, and a bar. Visit us tonight!"
   },
   "notFound": {
     "title": "Page not found — Prime",
@@ -61,7 +61,7 @@
     "mark": "PRIME"
   },
   "zones": {
-    "srHeading": "Play zone. Sim racing. Bar. Karaoke. Private room. Cinema hall. Hookah. PC prices.",
+    "srHeading": "Play zone. Sim racing. Bar. Karaoke. Private room. Cinema hall. Relax zone. PC prices.",
     "order": ["play", "sim", "bar", "karaoke", "room", "hall", "hookah", "prices"],
     "cards": {
       "play": {
@@ -95,9 +95,9 @@
         "alt": "Cinema hall"
       },
       "hookah": {
-        "word": "HOOKAH",
-        "line": "Its own lounge, clear of the other rooms.",
-        "alt": "Hookah"
+        "word": "RELAX ZONE",
+        "line": "A lounge clear of the other rooms.",
+        "alt": "Relax zone"
       },
       "prices": {
         "word": "PRICES",
@@ -240,7 +240,7 @@
         "venue": "mokotow",
         "name": "barmaley",
         "date": "April 2026",
-        "quote": "Prime Lounge Mokotów feels like a perfect setup — smooth like a high-end PC running without any lag. Clean vibe, great service, and everything just works. Hookah quality is on point too. Definitely coming back."
+        "quote": "Prime Lounge Mokotów feels like a perfect setup — smooth like a high-end PC running without any lag. Clean vibe, great service, and everything just works. Definitely coming back."
       },
       {
         "id": "frantsishko",
