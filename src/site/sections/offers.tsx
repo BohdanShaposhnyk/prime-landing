@@ -8,10 +8,10 @@ import { GoldWord } from '../components/gold-word'
 import { useInView } from '../hooks/in-view'
 import { usePrefersReducedMotion } from '../hooks/media'
 import { useSceneParallax } from '../hooks/scene-parallax'
-import { kickerClass, lockupClass, lockupToSupportClass, sceneVeilClass, supportClass, violet } from '../lib/palette'
+import { kickerClass, lockupClass, sceneVeilClass, supportClass, violet } from '../lib/palette'
 
 const amountClass =
-  'font-[family-name:var(--cs-display)] text-[clamp(1.9rem,8.5vw,4.8rem)] leading-none tracking-[var(--cs-track-display)] text-[var(--cs-ice)] md:text-[clamp(3.2rem,6.4vw,4.8rem)]'
+  'font-[family-name:var(--cs-display)] text-[clamp(2.75rem,12vw,3.6rem)] leading-none tracking-[var(--cs-track-display)] text-[var(--cs-ice)] md:text-[clamp(3.2rem,6.4vw,4.8rem)]'
 
 const lineClass =
   'font-[family-name:var(--cs-body)] text-[0.92rem] leading-snug font-normal text-[var(--cs-ice)] sm:text-[1.08rem]'
@@ -32,8 +32,7 @@ const GLOW = {
 
 const glassClass = 'bg-[color-mix(in_srgb,#07060C_62%,transparent)]'
 
-const glassContentClass =
-  'h-full min-h-0 justify-start !overflow-hidden sm:justify-center'
+const glassContentClass = 'justify-start'
 
 function OffersCopy() {
   const { t } = useTranslation()
@@ -41,17 +40,17 @@ function OffersCopy() {
   const padTo = verbs.reduce((max, word) => Math.max(max, word.length), 1)
 
   return (
-    <div className="cs-px-copy relative z-20 flex min-w-0 flex-col justify-start pt-[var(--cs-header-h)] pb-10 pl-5 pr-5 sm:pl-8 sm:pr-8 md:h-full md:min-h-0 md:pb-8 md:pr-6 lg:pl-12 lg:pr-10">
+    <div className="cs-px-copy relative z-20 flex min-w-0 flex-col justify-start pt-[var(--cs-header-h)] pb-[var(--cs-offers-col-pb)] pl-5 pr-5 sm:pl-8 sm:pr-8 md:h-full md:min-h-0 md:justify-center md:pr-6 lg:pl-12 lg:pr-10">
       <h2 id="cs-offers-title" className={lockupClass}>
         <span className="block">
           <GoldWord>{t('offers.titlePrime')}</GoldWord>
         </span>
         <span className="block">{t('offers.titleRest')}</span>
       </h2>
-      <p className={`${lockupToSupportClass} max-w-[24rem] ${supportClass}`}>
+      <p className={`mt-[var(--cs-offers-step)] max-w-[24rem] ${supportClass}`}>
         {t('offers.support')}
       </p>
-      <div className="mt-5 flex w-fit max-w-full flex-col items-start sm:mt-6">
+      <div className="mt-[var(--cs-offers-step)] flex w-fit max-w-full flex-col items-start">
         <p className="sr-only">{t('offers.srVerbs')}</p>
         <p
           aria-hidden
@@ -73,11 +72,11 @@ function OffersCopy() {
           textColor="#F4F7FF"
           tileRadius={6}
           gap="0.1em"
-          fontSize="clamp(2.15rem, 4.4vw, 2.85rem)"
+          fontSize="var(--cs-offers-flap)"
           className="max-w-full gap-[0.1em]"
         />
       </div>
-      <div className="mt-5 sm:mt-6">
+      <div className="mt-[var(--cs-offers-step)]">
         <BookNightButton />
       </div>
     </div>
@@ -93,7 +92,7 @@ function OfferCard({
 }) {
   return (
     <BorderGlow
-      className={`h-full min-h-0 w-full flex-1 ${glassClass}`}
+      className={`w-full ${glassClass}`}
       contentClassName={glassContentClass}
       mesh={false}
       edgeSensitivity={GLOW.edgeSensitivity}
@@ -107,7 +106,7 @@ function OfferCard({
       colors={[...GLOW.colors]}
       fillOpacity={0}
     >
-      <div className="flex h-full min-h-0 flex-col justify-start px-3 py-2.5 text-left sm:justify-center sm:px-5 sm:py-6 md:px-8 lg:px-9">
+      <div data-offers-card className="flex flex-col justify-start px-5 py-[var(--cs-offers-card-py)] text-left md:px-8 lg:px-9">
         <p className={kickerClass}>{offer.kicker}</p>
         <p className="mt-1.5 flex items-end gap-[0.3em] sm:mt-3">
           <span className={amountClass}>{offer.figure}</span>
@@ -160,9 +159,9 @@ export default function Offers() {
       <div className="relative z-20 flex h-full min-h-0 flex-col">
         <div className="relative flex min-h-0 flex-1 flex-col md:grid md:grid-cols-2">
           <OffersCopy />
-          <ul className="cs-px-mid relative flex shrink-0 flex-row gap-2 px-5 pb-2 sm:gap-3 sm:px-8 sm:pb-3 md:h-full md:min-h-0 md:flex-col md:gap-4 md:pt-[var(--cs-header-h)] md:pr-8 md:pb-3 md:pl-6 lg:pr-12 lg:pb-4 lg:pl-8">
+          <ul className="cs-px-mid relative flex min-h-0 flex-1 flex-col justify-center gap-[var(--cs-offers-card-gap)] px-5 pb-[var(--cs-offers-list-pb)] sm:px-8 md:h-full md:flex-none md:justify-center md:pt-[var(--cs-header-h)] md:pr-8 md:pl-6 lg:pr-12 lg:pl-8">
             {offers.map((offer) => (
-              <li key={offer.id} className="flex min-h-0 min-w-0 flex-1 flex-col">
+              <li key={offer.id} className="min-w-0">
                 <OfferCard offer={offer} animated={sweep} />
               </li>
             ))}
