@@ -1,6 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react'
 import { useTranslation } from '../copy'
 import { usePrefersReducedMotion } from '../hooks/media'
+import { useLocationPick } from '../lib/location-pick'
 import { PAGE_LINKS, scrollSnapPortTo } from '../lib/nav'
 import { HeroMark } from '../sections/hero/mark'
 
@@ -16,33 +17,49 @@ function MenuIcon({ open }: { open: boolean }) {
   )
 }
 
-/**
- * Viewport chrome over the snap port. Hides while the port scrolls down and
- * returns on the way up, so full-bleed scenes stay clear.
- */
-export function SiteHeader({ portRef }: { portRef: RefObject<HTMLDivElement | null> }) {
+function HeaderVenues() {
+  const { t } = useTranslation()
+  const { id, open } = useLocationPick()
+
+  return (
+    <nav aria-label={t('common.citiesLocations')} className="flex items-center">
+      {t('locations.tabs').map((tab, index) => {
+        const current = tab.id === id
+        return (
+          <span key={tab.id} className="inline-flex items-center">
+            {index > 0 ? (
+              <span aria-hidden className="shrink-0 px-1 text-[length:var(--cs-text-kicker)] leading-none text-[var(--cs-ice)] sm:px-1.5">
+                ·
+              </span>
+            ) : null}
+            <button
+              type="button"
+              aria-current={current ? 'true' : undefined}
+              className="inline-flex h-11 shrink-0 items-center rounded-sm px-px text-[var(--cs-ice)] transition-colors hover:text-[var(--cs-gold)] focus-visible:text-[var(--cs-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)] sm:px-1.5"
+              onClick={() => open(tab.id)}
+            >
+              <span className="font-[family-name:var(--cs-body)] text-[length:var(--cs-text-kicker)] tracking-[0.14em] whitespace-nowrap uppercase underline decoration-1 underline-offset-[0.35em] sm:tracking-[var(--cs-track-micro)]">
+                {tab.label}
+              </span>
+            </button>
+          </span>
+        )
+      })}
+    </nav>
+  )
+}
+
+/** Viewport chrome over the snap port. Off through the hero intro, then stays on screen. */
+export function SiteHeader({
+  portRef,
+  shown,
+}: {
+  portRef: RefObject<HTMLDivElement | null>
+  shown: boolean
+}) {
   const { t } = useTranslation()
   const reduced = usePrefersReducedMotion()
   const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-
-  useEffect(() => {
-    const port = portRef.current
-    if (!port) return
-    let last = port.scrollTop
-
-    const onScroll = () => {
-      const y = port.scrollTop
-      const dy = y - last
-      last = y
-      if (open || y < 24) setHidden(false)
-      else if (dy > 6) setHidden(true)
-      else if (dy < -6) setHidden(false)
-    }
-
-    port.addEventListener('scroll', onScroll, { passive: true })
-    return () => port.removeEventListener('scroll', onScroll)
-  }, [open, portRef])
 
   useEffect(() => {
     if (!open) return
@@ -60,8 +77,6 @@ export function SiteHeader({ portRef }: { portRef: RefObject<HTMLDivElement | nu
     scrollSnapPortTo(port, id, reduced)
   }
 
-  const tucked = hidden && !open
-
   return (
     <>
       {open ? (
@@ -73,30 +88,31 @@ export function SiteHeader({ portRef }: { portRef: RefObject<HTMLDivElement | nu
         />
       ) : null}
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.62),rgba(0,0,0,0.28)_55%,transparent)] pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out motion-reduce:transition-none ${tucked ? '-translate-y-full' : 'translate-y-0'}`}
+        inert={shown ? undefined : true}
+        className={`fixed inset-x-0 top-0 z-50 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.62),rgba(0,0,0,0.28)_55%,transparent)] pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out motion-reduce:transition-none ${shown ? 'translate-y-0' : '-translate-y-full'}`}
       >
-        <div className="grid h-[var(--cs-header-bar)] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6">
+        <div className="flex h-[var(--cs-header-bar)] items-center px-4 sm:px-6">
           <button
             type="button"
             aria-label={t('common.prime')}
-            className="justify-self-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
+            className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
             onClick={() => scrollToId('cs-nav-hero')}
           >
             <HeroMark />
           </button>
-          <p className="text-center font-[family-name:var(--cs-body)] text-[0.62rem] tracking-[0.12em] text-[var(--cs-ice)] uppercase whitespace-nowrap [text-shadow:0_1px_12px_rgba(0,0,0,0.75)] sm:text-[length:var(--cs-text-kicker)] sm:tracking-[var(--cs-track-micro)]">
-            {t('common.cities')}
-          </p>
-          <button
-            type="button"
-            className="justify-self-end inline-flex size-11 items-center justify-center rounded-full text-[var(--cs-ice)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
-            aria-expanded={open}
-            aria-controls="cs-site-menu"
-            aria-label={open ? t('common.menuClose') : t('common.menuOpen')}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <MenuIcon open={open} />
-          </button>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <HeaderVenues />
+            <button
+              type="button"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--cs-ice)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
+              aria-expanded={open}
+              aria-controls="cs-site-menu"
+              aria-label={open ? t('common.menuClose') : t('common.menuOpen')}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <MenuIcon open={open} />
+            </button>
+          </div>
         </div>
         <nav
           id="cs-site-menu"

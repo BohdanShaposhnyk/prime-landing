@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import MaskedHeading from '@/site/bits/MaskedHeading'
 import { useTranslation } from '../../copy'
 import { displayLeading, displayTracking } from '../../lib/palette'
@@ -15,7 +15,7 @@ const introFields = { molten: HeroMolten, galaxy: HeroGalaxy }
 const HeroField = introFields.molten
 // const HeroField = introFields.galaxy
 
-export default function HeroV2() {
+export default function HeroV2({ onReady }: { onReady?: () => void }) {
   const { t } = useTranslation()
   const rootRef = useRef<HTMLElement>(null)
   const brandRef = useRef<HTMLDivElement>(null)
@@ -28,6 +28,10 @@ export default function HeroV2() {
     moltenRef,
   })
   useHeroScrollOut(rootRef, !reduced)
+
+  useEffect(() => {
+    if (copyReady) onReady?.()
+  }, [copyReady, onReady])
 
   if (reduced) {
     return <ReducedHeroVideo />

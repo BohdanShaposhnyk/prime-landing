@@ -4,12 +4,13 @@ import '@fontsource/barlow/500.css'
 import '@fontsource/barlow/600.css'
 import './styles/charge-split.css'
 
-import { lazy, Suspense, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import HeroV2 from './sections/hero'
 import Zones from './sections/zones'
 import LazyScene from './components/lazy-scene'
 import { SiteHeader } from './components/site-header'
 import { usePrefersReducedMotion } from './hooks/media'
+import { LocationPickProvider } from './lib/location-pick-provider'
 import { cssTokens } from './lib/palette'
 import { bindTouchSnap } from './lib/touch-snap'
 
@@ -85,6 +86,8 @@ function useSnapPort(portRef: RefObject<HTMLDivElement | null>) {
  */
 export default function ChargeSplitPage() {
   const portRef = useRef<HTMLDivElement>(null)
+  const [chrome, setChrome] = useState(false)
+  const showChrome = useCallback(() => setChrome(true), [])
   useSnapPort(portRef)
 
   return (
@@ -95,16 +98,18 @@ export default function ChargeSplitPage() {
         fontFamily: 'var(--cs-body)',
       }}
     >
-      <SiteHeader portRef={portRef} />
-      <div ref={portRef} data-cs-scroll="" className="cs-snap-port">
-        <HeroV2 />
-        <Zones />
-        {scenes.map((scene) => (
-          <LazyScene key={scene.key} id={scene.id} minHeight={scene.minHeight}>
-            <Suspense fallback={null}>{scene.node}</Suspense>
-          </LazyScene>
-        ))}
-      </div>
+      <LocationPickProvider portRef={portRef}>
+        <SiteHeader portRef={portRef} shown={chrome} />
+        <div ref={portRef} data-cs-scroll="" className="cs-snap-port">
+          <HeroV2 onReady={showChrome} />
+          <Zones />
+          {scenes.map((scene) => (
+            <LazyScene key={scene.key} id={scene.id} minHeight={scene.minHeight}>
+              <Suspense fallback={null}>{scene.node}</Suspense>
+            </LazyScene>
+          ))}
+        </div>
+      </LocationPickProvider>
     </main>
   )
 }

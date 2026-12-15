@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Carousel from '@/site/bits/Carousel'
 import RubberSegment from '@/site/bits/RubberSegment'
 import { useTranslation } from '../../copy'
+import { useLocationPick } from '../../lib/location-pick'
 import { palette } from '../../lib/palette'
 import { LocationFrame } from './card'
 import { CITIES, LOCATIONS } from './config'
@@ -51,7 +52,8 @@ function CityLabels({ activeCity }: { activeCity: string }) {
 
 export default function Locations() {
   const { t } = useTranslation()
-  const [index, setIndex] = useState(0)
+  const { id, setId } = useLocationPick()
+  const index = Math.max(0, LOCATIONS.findIndex((item) => item.id === id))
   const [settled, setSettled] = useState(true)
   const [slots, setSlots] = useState<(HTMLDivElement | null)[]>(() => LOCATIONS.map(() => null))
 
@@ -69,9 +71,10 @@ export default function Locations() {
   )
 
   const choose = (next: number) => {
-    if (next === index) return
+    const venueId = LOCATIONS[next]?.id
+    if (!venueId || venueId === id) return
     setSettled(false)
-    setIndex(next)
+    setId(venueId)
   }
 
   return (
@@ -114,7 +117,12 @@ export default function Locations() {
             <Carousel
               aria-label={t('locations.maps')}
               index={index}
-              onChange={setIndex}
+              initialIndex={index}
+              onChange={(next) => {
+                const venueId = LOCATIONS[next]?.id
+                if (!venueId || venueId === id) return
+                setId(venueId)
+              }}
               onSettledChange={setSettled}
               radius={14}
               shade={0}

@@ -1,8 +1,9 @@
 import { t } from '../../copy/translate'
+import type { VenueId } from '../../lib/location-pick'
 import { VENUES, type Venue } from '../../lib/venues'
 
 export type Location = {
-  id: string
+  id: VenueId
   label: string
   city: string
   venue: Venue
