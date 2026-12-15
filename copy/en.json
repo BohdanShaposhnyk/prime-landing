@@ -23,6 +23,7 @@
     "warsaw": "Warsaw",
     "wroclaw": "Wrocław",
     "cities": "Warsaw · Wrocław",
+    "citiesLocations": "Locations in Warsaw and Wrocław",
     "imageCarousel": "Image carousel",
     "imageN": "Image {n}",
     "carouselLive": "{label}, {n} of {count}",
