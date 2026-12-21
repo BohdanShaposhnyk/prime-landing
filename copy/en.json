@@ -345,26 +345,37 @@
     "copyright": "© {year} {company} · NIP {nip} · All rights reserved."
   },
   "venues": {
+    "hoursLine": "Open every day, {hours}, at this lounge.",
+    "also": "The other lounges",
     "mennica": {
       "shortName": "Mennica",
       "name": "Prime Mennica",
       "street": "Waliców 11",
       "city": "Warsaw",
-      "phoneLabel": "+48 530 811 888"
+      "phoneLabel": "+48 530 811 888",
+      "seoTitle": "Prime Mennica — Gaming Lounge at Waliców 11, Wola",
+      "seoDescription": "Prime Mennica at Waliców 11 in Wola, Warsaw. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 811 888.",
+      "lead": "Prime Mennica is the Wola lounge at Waliców 11. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor. This club's desk is +48 530 811 888."
     },
     "mokotow": {
       "shortName": "Mokotów",
       "name": "Prime Mokotów",
       "street": "Wincentego Rzymowskiego 53",
       "city": "Warsaw",
-      "phoneLabel": "+48 530 822 888"
+      "phoneLabel": "+48 530 822 888",
+      "seoTitle": "Prime Mokotów — Gaming Lounge at Rzymowskiego 53, Mokotów",
+      "seoDescription": "Prime Mokotów at Wincentego Rzymowskiego 53 in Mokotów, Warsaw. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 822 888.",
+      "lead": "Prime Mokotów is the south-Warsaw lounge at Wincentego Rzymowskiego 53, in Mokotów. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor. This club's desk is +48 530 822 888."
     },
     "wroclaw": {
       "shortName": "Opera",
       "name": "Prime Wrocław",
       "street": "Plac Teatralny 6-8",
       "city": "Wrocław",
-      "phoneLabel": "+48 530 881 888"
+      "phoneLabel": "+48 530 881 888",
+      "seoTitle": "Prime Wrocław — Gaming Lounge on Plac Teatralny, by the Opera",
+      "seoDescription": "Prime Wrocław at Plac Teatralny 6-8, on the square by the Opera. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 881 888.",
+      "lead": "Prime Wrocław is the lounge at Plac Teatralny 6-8, on the square in front of the Opera. It is the Wrocław club, with its own desk on +48 530 881 888 and its own Instagram, @prime_wroclaw. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor."
     }
   }
 }

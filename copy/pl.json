@@ -345,26 +345,37 @@
     "copyright": "© {year} {company} · NIP {nip} · Wszelkie prawa zastrzeżone."
   },
   "venues": {
+    "hoursLine": "Ten lokal jest otwarty codziennie, {hours}.",
+    "also": "Pozostałe lokale",
     "mennica": {
       "shortName": "Mennica",
       "name": "Prime Mennica",
       "street": "Waliców 11",
       "city": "Warszawa",
-      "phoneLabel": "+48 530 811 888"
+      "phoneLabel": "+48 530 811 888",
+      "seoTitle": "Prime Mennica — lounge gamingowy, Waliców 11, Wola",
+      "seoDescription": "Prime Mennica przy ul. Waliców 11 na Woli w Warszawie. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 811 888.",
+      "lead": "Prime Mennica to lounge na Woli, przy ul. Waliców 11. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar. Recepcja tego lokalu: +48 530 811 888."
     },
     "mokotow": {
       "shortName": "Mokotów",
       "name": "Prime Mokotów",
       "street": "Wincentego Rzymowskiego 53",
       "city": "Warszawa",
-      "phoneLabel": "+48 530 822 888"
+      "phoneLabel": "+48 530 822 888",
+      "seoTitle": "Prime Mokotów — lounge gamingowy, Rzymowskiego 53",
+      "seoDescription": "Prime Mokotów przy ul. Wincentego Rzymowskiego 53 na Mokotowie. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 822 888.",
+      "lead": "Prime Mokotów to południowowarszawski lounge przy ul. Wincentego Rzymowskiego 53, na Mokotowie. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar. Recepcja tego lokalu: +48 530 822 888."
     },
     "wroclaw": {
       "shortName": "Opera",
       "name": "Prime Wrocław",
       "street": "Plac Teatralny 6–8",
       "city": "Wrocław",
-      "phoneLabel": "+48 530 881 888"
+      "phoneLabel": "+48 530 881 888",
+      "seoTitle": "Prime Wrocław — lounge gamingowy na placu Teatralnym, przy Operze",
+      "seoDescription": "Prime Wrocław na placu Teatralnym 6–8, na skwerze przed Operą. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 881 888.",
+      "lead": "Prime Wrocław to lounge na placu Teatralnym 6–8, na skwerze przed Operą. To wrocławski lokal, z własną recepcją +48 530 881 888 i własnym Instagramem @prime_wroclaw. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar."
     }
   }
 }
