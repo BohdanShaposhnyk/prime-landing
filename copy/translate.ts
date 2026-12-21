@@ -1,6 +1,13 @@
-import catalog from './en.json' with { type: 'json' }
+import enCatalog from './en.json' with { type: 'json' }
+import plCatalog from './pl.json' with { type: 'json' }
 
-export type Catalog = typeof catalog
+export type Catalog = typeof enCatalog
+export type Locale = 'en' | 'pl'
+
+const catalogs: Record<Locale, Catalog> = {
+  en: enCatalog,
+  pl: plCatalog,
+}
 
 type Vars = Record<string, string | number>
 
@@ -45,9 +52,61 @@ export type QuestionId = {
 
 const PLACEHOLDER = /\{(\w+)\}/g
 
+function readPageLocale(): Locale {
+  const root = globalThis as typeof globalThis & {
+    document?: { documentElement?: { lang?: string } }
+    location?: { pathname?: string }
+  }
+  const lang = root.document?.documentElement?.lang?.toLowerCase() ?? ''
+  if (lang === 'pl' || lang.startsWith('pl-')) return 'pl'
+  const path = root.location?.pathname ?? ''
+  if (path === '/pl' || path.startsWith('/pl/')) return 'pl'
+  return 'en'
+}
+
+let locale: Locale = readPageLocale()
+let catalog: Catalog = catalogs[locale]
 const facts: Record<string, string> = {}
-for (const [key, value] of Object.entries(catalog.facts)) {
-  if (typeof value === 'string') facts[key] = value
+
+function isQuestionId(key: keyof Catalog['questions']): key is QuestionId {
+  const value = catalog.questions[key]
+  return typeof value === 'object' && value !== null && 'q' in value
+}
+
+function readQuestionIds(): QuestionId[] {
+  return (Object.keys(catalog.questions) as (keyof Catalog['questions'])[]).filter(isQuestionId)
+}
+
+function loadFacts() {
+  for (const key of Object.keys(facts)) delete facts[key]
+  for (const [key, value] of Object.entries(catalog.facts)) {
+    if (typeof value === 'string') facts[key] = value
+  }
+}
+
+loadFacts()
+
+/** Question rows in catalog order. Title and support stay beside them. */
+export let questionIds: QuestionId[] = readQuestionIds()
+
+export function getLocale(): Locale {
+  return locale
+}
+
+export function localePath(next: Locale = locale): '/' | '/pl/' {
+  return next === 'pl' ? '/pl/' : '/'
+}
+
+/** Node builds call this before writing a locale document. The browser reads `html lang`. */
+export function setLocale(next: Locale) {
+  locale = next
+  catalog = catalogs[next]
+  loadFacts()
+  questionIds = readQuestionIds()
+}
+
+export function getCatalog(): Catalog {
+  return catalog
 }
 
 function lookup(key: string): unknown {
@@ -85,14 +144,6 @@ function materialize(value: unknown, vars: Vars | undefined): unknown {
 export function t<K extends CopyKey>(key: K, vars?: Vars): ValueAt<Catalog, K> {
   return materialize(lookup(key), vars) as ValueAt<Catalog, K>
 }
-
-function isQuestionId(key: keyof Catalog['questions']): key is QuestionId {
-  const value = catalog.questions[key]
-  return typeof value === 'object' && value !== null && 'q' in value
-}
-
-/** Question rows in catalog order. Title and support stay beside them. */
-export const questionIds = (Object.keys(catalog.questions) as (keyof Catalog['questions'])[]).filter(isQuestionId)
 
 /** Throw when an order list and a keyed record drift apart. */
 export function orderedIds<Id extends string>(order: readonly string[], ids: readonly Id[], label: string): Id[] {

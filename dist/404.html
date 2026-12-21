@@ -16,6 +16,14 @@
         src: url("/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
       }
       @font-face {
+        font-family: "Bebas Neue";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/bebas-neue-latin-ext-400-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+      @font-face {
         font-family: "Barlow";
         font-style: normal;
         font-weight: 400;
@@ -25,9 +33,25 @@
       @font-face {
         font-family: "Barlow";
         font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/barlow-latin-ext-400-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Barlow";
+        font-style: normal;
         font-weight: 500;
         font-display: swap;
         src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("/fonts/barlow-latin-ext-500-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
       }
       html { color-scheme: dark; }
       body {
@@ -107,10 +131,27 @@
     </style>
   </head>
   <body>
-    <a class="mark" href="/">Prime</a>
+    <a class="mark" id="nf-mark" href="/">Prime</a>
     <p class="code">404</p>
-    <h1>This page is not here</h1>
-    <p>The address does not match a page on Prime.</p>
-    <a class="home" href="/">Back to Prime</a>
+    <h1 id="nf-heading">This page is not here</h1>
+    <p id="nf-support">The address does not match a page on Prime.</p>
+    <a class="home" id="nf-home" href="/">Back to Prime</a>
+    <script type="application/json" id="nf-copy">{"en":{"title":"Page not found — Prime","code":"404","heading":"This page is not here","support":"The address does not match a page on Prime.","home":"Back to Prime","mark":"Prime","lang":"en","path":"/"},"pl":{"title":"Nie znaleziono strony — Prime","code":"404","heading":"Tej strony tu nie ma","support":"Ten adres nie pasuje do żadnej strony Prime.","home":"Wróć do Prime","mark":"Prime","lang":"pl","path":"/pl/"}}</script>
+    <script>
+      (function () {
+        var path = location.pathname;
+        if (path !== "/pl" && path.indexOf("/pl/") !== 0) return;
+        var pack = JSON.parse(document.getElementById("nf-copy").textContent);
+        var copy = pack.pl;
+        document.documentElement.lang = copy.lang;
+        document.title = copy.title;
+        document.getElementById("nf-mark").setAttribute("href", copy.path);
+        document.getElementById("nf-heading").textContent = copy.heading;
+        document.getElementById("nf-support").textContent = copy.support;
+        var home = document.getElementById("nf-home");
+        home.setAttribute("href", copy.path);
+        home.textContent = copy.home;
+      })();
+    </script>
   </body>
 </html>

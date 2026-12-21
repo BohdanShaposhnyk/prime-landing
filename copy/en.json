@@ -31,7 +31,12 @@
     "slide": "{n} of {count}",
     "spiralGallery": "Spiral gallery",
     "infiniteSpiral": "Infinite spiral gallery",
-    "segmented": "Segmented control"
+    "segmented": "Segmented control",
+    "language": "Language",
+    "langEn": "EN",
+    "langPl": "PL",
+    "english": "English",
+    "polish": "Polski"
   },
   "seo": {
     "title": "Prime Lounge - Gaming, Karaoke, Cinema & Bar — Warsaw, Wrocław",
