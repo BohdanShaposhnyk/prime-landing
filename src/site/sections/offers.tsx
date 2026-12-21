@@ -34,6 +34,14 @@ const glassClass = 'bg-[color-mix(in_srgb,#07060C_62%,transparent)]'
 
 const glassContentClass = 'justify-start'
 
+/** Rates keep the % inside the figure so sentences stay "20%". Cards still treat it as a unit. */
+function offerAmount(figure: string, unit: string) {
+  if (!unit && figure.endsWith('%')) {
+    return { figure: figure.slice(0, -1), unit: '%' }
+  }
+  return { figure, unit }
+}
+
 function OffersCopy() {
   const { t } = useTranslation()
   const verbs = t('offers.verbs')
@@ -90,6 +98,8 @@ function OfferCard({
   offer: Catalog['offers']['items'][number]
   animated: boolean
 }) {
+  const amount = offerAmount(offer.figure, offer.unit)
+
   return (
     <BorderGlow
       className={`w-full ${glassClass}`}
@@ -111,8 +121,8 @@ function OfferCard({
         className="flex h-full flex-col justify-start px-[var(--cs-offers-card-px)] py-[var(--cs-offers-card-py)] text-left"
       >
         <p className="flex items-end gap-[0.22em]">
-          <span className={amountClass}>{offer.figure}</span>
-          {offer.unit ? <span className={unitClass}>{offer.unit}</span> : null}
+          <span className={amountClass}>{amount.figure}</span>
+          {amount.unit ? <span className={unitClass}>{amount.unit}</span> : null}
         </p>
         <p className={`mt-[var(--cs-offers-line-mt)] ${lineClass}`}>{offer.line}</p>
       </div>
