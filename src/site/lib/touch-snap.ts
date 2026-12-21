@@ -22,9 +22,10 @@ function measureStops(port: HTMLElement) {
   const scrollTop = port.scrollTop
   const topOf = (el: HTMLElement) =>
     Math.round(el.getBoundingClientRect().top - portTop + scrollTop)
-  const scenes = [...port.querySelectorAll<HTMLElement>('[data-scene]')].filter(
-    (el) => !(el.dataset.scene === 'zones' && el.querySelector('[data-zones-stop]')),
-  )
+  const scenes = [
+    ...port.querySelectorAll<HTMLElement>('[data-scene]'),
+    ...port.querySelectorAll<HTMLElement>('[data-path-scene]'),
+  ].filter((el) => !(el.dataset.scene === 'zones' && el.querySelector('[data-zones-stop]')))
   const zones = [...port.querySelectorAll<HTMLElement>('[data-zones-stop]')]
   const tops = [...scenes, ...zones].map(topOf).toSorted((a, b) => a - b)
   return tops.filter((top, index) => index === 0 || top - tops[index - 1] > 8)

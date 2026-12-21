@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "src/site/copy/translate.ts", "src/site/lib/seo.ts", "src/site/lib/crawl.ts", "src/site/lib/not-found.ts"]
+  "include": ["vite.config.ts", "src/site/copy/translate.ts", "src/site/lib/seo.ts", "src/site/lib/crawl.ts", "src/site/lib/not-found.ts", "src/site/lib/paths.ts"]
 }

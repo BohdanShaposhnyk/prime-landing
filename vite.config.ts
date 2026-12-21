@@ -3,10 +3,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Connect, type Plugin } from 'vite'
 import { setLocale, type Locale } from './src/site/copy/translate.ts'
 import { assertCrawlMarkup, crawlMarkup } from './src/site/lib/crawl.ts'
 import { notFoundHtml } from './src/site/lib/not-found.ts'
+import { canonicalPagePath, localeDocumentPath, parsePagePath } from './src/site/lib/paths.ts'
 import { headMarkup } from './src/site/lib/seo.ts'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
@@ -70,14 +71,18 @@ function primeSeo(): Plugin {
 
 const HOME_PATHS = new Set(['/', '/index.html', '/404.html', '/pl', '/pl/', '/pl/index.html'])
 
+function splitUrl(raw: string | undefined) {
+  const value = raw ?? '/'
+  const q = value.indexOf('?')
+  if (q === -1) return { path: value, search: '' }
+  return { path: value.slice(0, q), search: value.slice(q) }
+}
+
 /** Real 404 document plus the faces it uses. Unknown HTML paths get it in dev too. */
 function primeNotFound(): Plugin {
   const html = notFoundHtml()
-  return {
-    name: 'prime-not-found',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const url = req.url?.split('?')[0] ?? ''
+  const serve: Connect.NextHandleFunction = (req, res, next) => {
+        const { path: url, search } = splitUrl(req.url)
         const font = NOT_FOUND_FONTS.find(([name]) => url === `/${name}`)
         if (font) {
           res.setHeader('Content-Type', 'font/woff2')
@@ -85,9 +90,21 @@ function primeNotFound(): Plugin {
           res.end(readFileSync(fontPath(font[1])))
           return
         }
+        const page = parsePagePath(url)
+        const canonical = canonicalPagePath(url)
+        if (page && canonical && url !== canonical && url !== '/index.html' && url !== '/pl/index.html') {
+          res.statusCode = 301
+          res.setHeader('Location', `${canonical}${search}`)
+          res.end()
+          return
+        }
+        if (page?.slug) {
+          req.url = `${localeDocumentPath(page.locale)}${search}`
+          return next()
+        }
         if (url === '/pl') {
           res.statusCode = 301
-          res.setHeader('Location', '/pl/')
+          res.setHeader('Location', `/pl/${search}`)
           res.end()
           return
         }
@@ -101,7 +118,14 @@ function primeNotFound(): Plugin {
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.setHeader('X-Robots-Tag', 'noindex')
         res.end(html)
-      })
+  }
+  return {
+    name: 'prime-not-found',
+    configureServer(server) {
+      server.middlewares.use(serve)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(serve)
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: '404.html', source: html })

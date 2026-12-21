@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { usePrefersReducedMotion } from '../hooks/media'
-import { scrollSnapPortTo } from './nav'
+import { goToSection } from './nav'
 import { ADDRESSES_ID, DEFAULT_VENUE_ID, LocationPickContext, type VenueId } from './location-pick'
 
 export function LocationPickProvider({
@@ -18,7 +18,7 @@ export function LocationPickProvider({
       if (next) setId(next)
       const port = portRef.current
       if (!port) return
-      scrollSnapPortTo(port, ADDRESSES_ID, reduced)
+      goToSection(port, ADDRESSES_ID, reduced, 'push')
     },
     [portRef, reduced],
   )

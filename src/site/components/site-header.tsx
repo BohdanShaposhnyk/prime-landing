@@ -1,8 +1,8 @@
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useState, type MouseEvent, type RefObject } from 'react'
 import { useTranslation } from '../copy'
 import { usePrefersReducedMotion } from '../hooks/media'
 import { useLocationPick } from '../lib/location-pick'
-import { PAGE_LINKS, scrollSnapPortTo } from '../lib/nav'
+import { HERO_ID, onSectionLinkClick, PAGE_LINKS, sectionHref } from '../lib/nav'
 import { HeroMark } from '../sections/hero/mark'
 import { LanguageSwitch } from './language-switch'
 
@@ -71,11 +71,9 @@ export function SiteHeader({
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const scrollToId = (id: string) => {
-    const port = portRef.current
-    if (!port) return
+  const go = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     setOpen(false)
-    scrollSnapPortTo(port, id, reduced)
+    onSectionLinkClick(event, portRef.current, id, reduced)
   }
 
   return (
@@ -93,14 +91,14 @@ export function SiteHeader({
         className={`fixed inset-x-0 top-0 z-50 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.62),rgba(0,0,0,0.28)_55%,transparent)] pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out motion-reduce:transition-none ${shown ? 'translate-y-0' : '-translate-y-full'}`}
       >
         <div className="flex h-[var(--cs-header-bar)] items-center px-4 sm:px-6">
-          <button
-            type="button"
+          <a
+            href={sectionHref(HERO_ID)}
             aria-label={t('common.prime')}
             className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
-            onClick={() => scrollToId('cs-nav-hero')}
+            onClick={(event) => go(event, HERO_ID)}
           >
             <HeroMark />
-          </button>
+          </a>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <HeaderVenues />
             <LanguageSwitch className="hidden sm:flex" />
@@ -125,13 +123,13 @@ export function SiteHeader({
           <ul className="flex flex-col">
             {PAGE_LINKS.map((link) => (
               <li key={link.id}>
-                <button
-                  type="button"
-                  className="w-full rounded-xl px-3 py-3 text-left font-[family-name:var(--cs-body)] text-[0.95rem] text-[var(--cs-ice)] hover:bg-[color-mix(in_srgb,var(--cs-ice)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
-                  onClick={() => scrollToId(link.id)}
+                <a
+                  href={sectionHref(link.id)}
+                  className="block w-full rounded-xl px-3 py-3 text-left font-[family-name:var(--cs-body)] text-[0.95rem] text-[var(--cs-ice)] hover:bg-[color-mix(in_srgb,var(--cs-ice)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
+                  onClick={(event) => go(event, link.id)}
                 >
                   {link.label}
-                </button>
+                </a>
               </li>
             ))}
             <li className="sm:hidden">

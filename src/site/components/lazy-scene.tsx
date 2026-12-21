@@ -1,4 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { parsePagePath, SECTION_IDS } from '../lib/paths'
+
+function openedOn(id: string | undefined) {
+  if (!id || typeof location === 'undefined') return false
+  const slug = parsePagePath(location.pathname)?.slug
+  if (!slug) return false
+  return SECTION_IDS[slug] === id
+}
 
 /**
  * Mount children when they approach the viewport. Reserve height so snap /
@@ -7,14 +15,16 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 export default function LazyScene({
   children,
   id,
+  scene,
   minHeight = 'var(--cs-h, 100svh)',
 }: {
   children: ReactNode
   id?: string
+  scene: string
   minHeight?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [show, setShow] = useState(false)
+  const [show, setShow] = useState(() => openedOn(id))
 
   useEffect(() => {
     const el = ref.current
@@ -51,7 +61,7 @@ export default function LazyScene({
   }, [])
 
   return (
-    <div ref={ref} id={id} style={{ minHeight } as CSSProperties}>
+    <div ref={ref} id={id} data-path-scene={scene} style={{ minHeight } as CSSProperties}>
       {show ? children : null}
     </div>
   )

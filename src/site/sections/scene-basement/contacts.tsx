@@ -5,7 +5,7 @@ import { useTranslation } from '../../copy'
 import { useGoldShine } from '../../hooks/gold-shine'
 import { useWordmark, wordmarkAspect } from '../../hooks/wordmark'
 import { LanguageSwitch } from '../../components/language-switch'
-import { FOOTER_LINKS, scrollSnapPortTo } from '../../lib/nav'
+import { FOOTER_LINKS, onSectionLinkClick, sectionHref } from '../../lib/nav'
 import { COMPANY_NAME, COMPANY_NIP, INSTAGRAMS, TIKTOK } from '../../lib/seo'
 import { VENUES } from '../../lib/venues'
 
@@ -34,12 +34,6 @@ const wroclawVenue = VENUES.find((venue) => venue.id === 'wroclaw')
 const [warsawInstagram, wroclawInstagram] = INSTAGRAMS
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
-
-function scrollToSection(id: string, reduced: boolean) {
-  const port = document.querySelector<HTMLElement>('[data-cs-scroll]')
-  if (!port) return
-  scrollSnapPortTo(port, id, reduced)
-}
 
 function CityRule({ city, className = '' }: { city: string; className?: string }) {
   return (
@@ -172,14 +166,17 @@ export function BasementContacts({ reduced }: { reduced: boolean }) {
               className="flex flex-col items-start gap-1.5 sm:gap-2 lg:col-start-1 lg:row-start-2"
             >
               {FOOTER_LINKS.map((link) => (
-                <button
+                <a
                   key={link.id}
-                  type="button"
-                  className={`cursor-pointer text-left whitespace-nowrap ${columnLinkClass}`}
-                  onClick={() => scrollToSection(link.id, reduced)}
+                  href={sectionHref(link.id)}
+                  className={`whitespace-nowrap ${columnLinkClass}`}
+                  onClick={(event) => {
+                    const port = document.querySelector<HTMLElement>('[data-cs-scroll]')
+                    onSectionLinkClick(event, port, link.id, reduced)
+                  }}
                 >
                   {link.label}
-                </button>
+                </a>
               ))}
             </nav>
           </div>

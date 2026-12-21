@@ -12,6 +12,7 @@ import { SiteHeader } from './components/site-header'
 import { usePrefersReducedMotion } from './hooks/media'
 import { LocationPickProvider } from './lib/location-pick-provider'
 import { cssTokens } from './lib/palette'
+import { useSectionPath } from './hooks/section-path'
 import { bindTouchSnap } from './lib/touch-snap'
 
 const Offers = lazy(() => import('./sections/offers'))
@@ -23,15 +24,15 @@ const SceneQuestions = lazy(() => import('./sections/scene-questions'))
 const SceneApp = lazy(() => import('./sections/scene-app'))
 const SceneBasement = lazy(() => import('./sections/scene-basement'))
 
-const scenes: { key: string; id?: string; minHeight?: string; node: ReactNode }[] = [
-  { key: 'offers', id: 'cs-nav-offers', node: <Offers /> },
-  { key: 'events', node: <SceneEvents /> },
-  { key: 'locations', id: 'cs-nav-addresses', node: <Locations /> },
-  { key: 'reviews', id: 'cs-nav-reviews', node: <SceneReviews /> },
-  { key: 'questions', id: 'cs-nav-questions', node: <SceneQuestions /> },
-  { key: 'atmosphere', node: <Atmosphere /> },
-  { key: 'app', id: 'cs-nav-app', node: <SceneApp /> },
-  { key: 'basement', id: 'cs-nav-contact', node: <SceneBasement /> },
+const scenes: { key: string; scene: string; id?: string; minHeight?: string; node: ReactNode }[] = [
+  { key: 'offers', scene: 'offers', id: 'cs-nav-offers', node: <Offers /> },
+  { key: 'events', scene: 'events', id: 'cs-nav-events', node: <SceneEvents /> },
+  { key: 'locations', scene: 'locations', id: 'cs-nav-addresses', node: <Locations /> },
+  { key: 'reviews', scene: 'reviews', id: 'cs-nav-reviews', node: <SceneReviews /> },
+  { key: 'questions', scene: 'questions', id: 'cs-nav-questions', node: <SceneQuestions /> },
+  { key: 'atmosphere', scene: 'atmosphere', id: 'cs-nav-atmosphere', node: <Atmosphere /> },
+  { key: 'app', scene: 'app', id: 'cs-nav-app', node: <SceneApp /> },
+  { key: 'basement', scene: 'basement', id: 'cs-nav-contact', node: <SceneBasement /> },
 ]
 
 /**
@@ -89,6 +90,7 @@ export default function ChargeSplitPage() {
   const [chrome, setChrome] = useState(false)
   const showChrome = useCallback(() => setChrome(true), [])
   useSnapPort(portRef)
+  useSectionPath(portRef, showChrome)
 
   return (
     <main
@@ -104,7 +106,7 @@ export default function ChargeSplitPage() {
           <HeroV2 onReady={showChrome} />
           <Zones />
           {scenes.map((scene) => (
-            <LazyScene key={scene.key} id={scene.id} minHeight={scene.minHeight}>
+            <LazyScene key={scene.key} id={scene.id} scene={scene.scene} minHeight={scene.minHeight}>
               <Suspense fallback={null}>{scene.node}</Suspense>
             </LazyScene>
           ))}

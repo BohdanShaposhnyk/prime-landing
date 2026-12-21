@@ -63,11 +63,18 @@ html.cs-snap-root body {
 [data-hero-out='1'] [data-hero-extra] {
   pointer-events: none;
 }
-.cs-snap-port.cs-snap [data-scene] {
+.cs-snap-port.cs-snap [data-scene],
+.cs-snap-port.cs-snap [data-path-scene] {
   scroll-snap-align: start;
 }
-.cs-snap-port.cs-snap [data-scene]:not([data-scene="zones"]) {
+.cs-snap-port.cs-snap [data-scene]:not([data-scene="zones"]),
+.cs-snap-port.cs-snap [data-path-scene] {
   scroll-snap-stop: always;
+}
+/* The lazy wrapper is the snap stop. The scene inside it sits on the same edge. */
+.cs-snap-port.cs-snap [data-path-scene] [data-scene] {
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
 }
 .cs-snap-port.cs-snap [data-zones-stop] {
   scroll-snap-align: start;
