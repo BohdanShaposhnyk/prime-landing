@@ -1,4 +1,6 @@
-/** Section URLs. English is `/offers/`. Polish is `/pl/offers/`. Home stays `/` and `/pl/`. */
+/** Section URLs. English is `/offers/`. Polish is `/pl/offers/`. Home stays `/` and `/pl/`.
+ * A venue URL is `/mokotow/` or `/pl/mokotow/`. It is its own document, not a section rewrite.
+ */
 
 import type { Locale } from '../copy/translate.ts'
 
@@ -15,6 +17,37 @@ export const SECTION_SLUGS = [
 ] as const
 
 export type SectionSlug = (typeof SECTION_SLUGS)[number]
+
+/** Club documents. Same ids as the location tabs. */
+export const VENUE_SLUGS = ['mennica', 'mokotow', 'wroclaw'] as const
+
+export type VenueSlug = (typeof VENUE_SLUGS)[number]
+
+const VENUE_SET = new Set<string>(VENUE_SLUGS)
+
+export function isVenueSlug(value: string): value is VenueSlug {
+  return VENUE_SET.has(value)
+}
+
+export function asVenueSlug(value: string): VenueSlug {
+  if (!isVenueSlug(value)) throw new Error(`Unknown venue ${value}`)
+  return value
+}
+
+export function venuePath(venue: VenueSlug, locale: Locale = 'en'): string {
+  if (locale === 'pl') return `/pl/${venue}/`
+  return `/${venue}/`
+}
+
+/** `/mokotow`, `/mokotow/`, and `/pl/mokotow/index.html` are the same club. */
+export function parseVenuePath(pathname: string): { locale: Locale; venue: VenueSlug } | null {
+  const trimmed = pathname.split('?')[0]?.split('#')[0] ?? '/'
+  const raw = trimmed.replace(/\/+$/, '') || '/'
+  const polish = raw === '/pl' || raw.startsWith('/pl/')
+  const rest = (polish ? raw.slice('/pl'.length) : raw).replace(/^\//, '').replace(/\/index\.html$/, '')
+  if (!isVenueSlug(rest)) return null
+  return { locale: polish ? 'pl' : 'en', venue: rest }
+}
 
 export const SECTION_IDS = {
   zones: 'cs-nav-zones',
@@ -92,6 +125,9 @@ export function parsePagePath(pathname: string): PageMatch | null {
 }
 
 export function canonicalPagePath(pathname: string): string | null {
+  const venue = parseVenuePath(pathname)
+  if (venue) return venuePath(venue.venue, venue.locale)
+
   const parsed = parsePagePath(pathname)
   if (!parsed) return null
   if (parsed.slug === '' && (pathname === '/index.html' || pathname === '/pl/index.html')) {

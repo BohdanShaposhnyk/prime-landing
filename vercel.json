@@ -27,7 +27,19 @@
     { "source": "/pl/questions", "destination": "/pl/questions/", "permanent": true },
     { "source": "/pl/atmosphere", "destination": "/pl/atmosphere/", "permanent": true },
     { "source": "/pl/app", "destination": "/pl/app/", "permanent": true },
-    { "source": "/pl/contact", "destination": "/pl/contact/", "permanent": true }
+    { "source": "/pl/contact", "destination": "/pl/contact/", "permanent": true },
+    { "source": "/mennica", "destination": "/mennica/", "permanent": true },
+    { "source": "/mokotow", "destination": "/mokotow/", "permanent": true },
+    { "source": "/wroclaw", "destination": "/wroclaw/", "permanent": true },
+    { "source": "/pl/mennica", "destination": "/pl/mennica/", "permanent": true },
+    { "source": "/pl/mokotow", "destination": "/pl/mokotow/", "permanent": true },
+    { "source": "/pl/wroclaw", "destination": "/pl/wroclaw/", "permanent": true },
+    { "source": "/mennica/index.html", "destination": "/mennica/", "permanent": true },
+    { "source": "/mokotow/index.html", "destination": "/mokotow/", "permanent": true },
+    { "source": "/wroclaw/index.html", "destination": "/wroclaw/", "permanent": true },
+    { "source": "/pl/mennica/index.html", "destination": "/pl/mennica/", "permanent": true },
+    { "source": "/pl/mokotow/index.html", "destination": "/pl/mokotow/", "permanent": true },
+    { "source": "/pl/wroclaw/index.html", "destination": "/pl/wroclaw/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/zones/", "destination": "/" },

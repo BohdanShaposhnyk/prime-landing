@@ -2,8 +2,11 @@ import { useMemo, useState } from 'react'
 import Carousel from '@/site/bits/Carousel'
 import RubberSegment from '@/site/bits/RubberSegment'
 import { useTranslation } from '../../copy'
+import { getLocale } from '../../copy/translate'
 import { useLocationPick } from '../../lib/location-pick'
 import { palette } from '../../lib/palette'
+import { asVenueSlug, venuePath } from '../../lib/paths'
+import { plainLeftClick } from '../../lib/section-path'
 import { LocationFrame } from './card'
 import { CITIES, LOCATIONS } from './config'
 import { VenueMapPark } from './map'
@@ -52,7 +55,7 @@ function CityLabels({ activeCity }: { activeCity: string }) {
 
 export default function Locations() {
   const { t } = useTranslation()
-  const { id, setId } = useLocationPick()
+  const { id, pick, open } = useLocationPick()
   const index = Math.max(0, LOCATIONS.findIndex((item) => item.id === id))
   const [settled, setSettled] = useState(true)
   const [slots, setSlots] = useState<(HTMLDivElement | null)[]>(() => LOCATIONS.map(() => null))
@@ -74,7 +77,7 @@ export default function Locations() {
     const venueId = LOCATIONS[next]?.id
     if (!venueId || venueId === id) return
     setSettled(false)
-    setId(venueId)
+    pick(venueId)
   }
 
   return (
@@ -86,7 +89,17 @@ export default function Locations() {
       <ul className="sr-only">
         {LOCATIONS.map((item) => (
           <li key={item.id}>
-            {item.venue.title}. {item.venue.address}. {item.venue.phoneLabel}
+            <a
+              href={venuePath(asVenueSlug(item.id), getLocale())}
+              tabIndex={-1}
+              onClick={(event) => {
+                if (!plainLeftClick(event)) return
+                event.preventDefault()
+                open(item.id)
+              }}
+            >
+              {item.venue.title}. {item.venue.address}. {item.venue.phoneLabel}
+            </a>
           </li>
         ))}
       </ul>
@@ -121,7 +134,7 @@ export default function Locations() {
               onChange={(next) => {
                 const venueId = LOCATIONS[next]?.id
                 if (!venueId || venueId === id) return
-                setId(venueId)
+                pick(venueId)
               }}
               onSettledChange={setSettled}
               radius={14}

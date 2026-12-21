@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { InstagramIcon, TelegramIcon, TikTokIcon } from '../../components/icons'
 import { useTranslation } from '../../copy'
+import { getLocale } from '../../copy/translate'
 import { useGoldShine } from '../../hooks/gold-shine'
 import { useWordmark, wordmarkAspect } from '../../hooks/wordmark'
 import { LanguageSwitch } from '../../components/language-switch'
+import { useLocationPick } from '../../lib/location-pick'
 import { FOOTER_LINKS, onSectionLinkClick, sectionHref } from '../../lib/nav'
+import { venuePath } from '../../lib/paths'
+import { plainLeftClick } from '../../lib/section-path'
 import { COMPANY_NAME, COMPANY_NIP, INSTAGRAMS, TIKTOK } from '../../lib/seo'
 import { VENUES } from '../../lib/venues'
 
@@ -47,10 +51,21 @@ function CityRule({ city, className = '' }: { city: string; className?: string }
 
 function VenueRow({ venue }: { venue: (typeof VENUES)[number] }) {
   const { t } = useTranslation()
+  const { open } = useLocationPick()
 
   return (
     <li className="col-span-3 grid grid-cols-subgrid items-center">
-      <span className={placeClass}>{venue.shortName}</span>
+      <a
+        href={venuePath(venue.id, getLocale())}
+        className={`${placeClass} transition-colors hover:text-[var(--cs-gold)] focus-visible:text-[var(--cs-gold)] focus-visible:outline-none`}
+        onClick={(event) => {
+          if (!plainLeftClick(event)) return
+          event.preventDefault()
+          open(venue.id)
+        }}
+      >
+        {venue.shortName}
+      </a>
       <a
         href={venue.telegram}
         target="_blank"

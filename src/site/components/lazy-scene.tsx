@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { parsePagePath, SECTION_IDS } from '../lib/paths'
+import { parsePagePath, parseVenuePath, SECTION_IDS } from '../lib/paths'
 
 function openedOn(id: string | undefined) {
   if (!id || typeof location === 'undefined') return false
+  if (parseVenuePath(location.pathname) && id === SECTION_IDS.addresses) return true
   const slug = parsePagePath(location.pathname)?.slug
   if (!slug) return false
   return SECTION_IDS[slug] === id

@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useState, type ReactNode, type RefObject } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { usePrefersReducedMotion } from '../hooks/media'
 import { goToSection } from './nav'
+import { parseVenuePath, isVenueSlug } from './paths'
+import { setAddressVenue, subscribeSectionPath, writeVenuePath } from './section-path'
 import { ADDRESSES_ID, DEFAULT_VENUE_ID, LocationPickContext, type VenueId } from './location-pick'
 
 export function LocationPickProvider({
@@ -11,19 +13,50 @@ export function LocationPickProvider({
   children: ReactNode
 }) {
   const reduced = usePrefersReducedMotion()
-  const [id, setId] = useState<VenueId>(DEFAULT_VENUE_ID)
+  const [id, setIdState] = useState<VenueId>(() => {
+    const fromPath = typeof location !== 'undefined' ? parseVenuePath(location.pathname)?.venue : undefined
+    if (fromPath) {
+      setAddressVenue(fromPath)
+      return fromPath
+    }
+    if (isVenueSlug(DEFAULT_VENUE_ID)) setAddressVenue(DEFAULT_VENUE_ID)
+    return DEFAULT_VENUE_ID
+  })
+
+  const setId = useCallback((next: VenueId) => {
+    if (isVenueSlug(next)) setAddressVenue(next)
+    setIdState(next)
+  }, [])
+
+  const pick = useCallback(
+    (next: VenueId) => {
+      setId(next)
+      if (isVenueSlug(next)) writeVenuePath(next, 'push')
+    },
+    [setId],
+  )
 
   const open = useCallback(
     (next?: VenueId) => {
-      if (next) setId(next)
+      const venue = next ?? id
+      setId(venue)
       const port = portRef.current
       if (!port) return
       goToSection(port, ADDRESSES_ID, reduced, 'push')
     },
-    [portRef, reduced],
+    [id, portRef, reduced, setId],
   )
 
-  const value = useMemo(() => ({ id, setId, open }), [id, open])
+  useEffect(() => {
+    return subscribeSectionPath(() => {
+      const venue = parseVenuePath(location.pathname)?.venue
+      if (!venue || !isVenueSlug(venue)) return
+      setAddressVenue(venue)
+      setIdState((current) => (current === venue ? current : venue))
+    })
+  }, [])
+
+  const value = useMemo(() => ({ id, setId, pick, open }), [id, setId, pick, open])
 
   return <LocationPickContext.Provider value={value}>{children}</LocationPickContext.Provider>
 }

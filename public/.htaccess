@@ -6,4 +6,8 @@ RewriteRule ^(zones|offers|events|addresses|reviews|questions|atmosphere|app|con
 RewriteRule ^pl/(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)$ https://primelounge.club/pl/$1/ [R=301,L]
 RewriteRule ^(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)/$ /index.html [L]
 RewriteRule ^pl/(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)/$ /pl/index.html [L]
+RewriteRule ^(mennica|mokotow|wroclaw)$ https://primelounge.club/$1/ [R=301,L]
+RewriteRule ^(mennica|mokotow|wroclaw)/index\.html$ https://primelounge.club/$1/ [R=301,L]
+RewriteRule ^pl/(mennica|mokotow|wroclaw)$ https://primelounge.club/pl/$1/ [R=301,L]
+RewriteRule ^pl/(mennica|mokotow|wroclaw)/index\.html$ https://primelounge.club/pl/$1/ [R=301,L]
 ErrorDocument 404 /404.html

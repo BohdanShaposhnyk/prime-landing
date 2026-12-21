@@ -10,6 +10,26 @@ function mapEmbedSrc(venue: Venue) {
   return mapsHref(venue.mapsCid, true)
 }
 
+/** Cover the slot. The embed src is assigned separately, after this box is final. */
+function fitFrame(frame: HTMLDivElement, rect: DOMRect) {
+  const width = Math.round(rect.width)
+  const height = Math.round(rect.height)
+  frame.style.top = `${rect.top}px`
+  frame.style.left = `${rect.left}px`
+  frame.style.width = `${width}px`
+  frame.style.height = `${height}px`
+  frame.dataset.ready = 'true'
+  const iframe = frame.firstElementChild
+  if (!(iframe instanceof HTMLIFrameElement)) return
+  const box = `${width}x${height}`
+  if (frame.dataset.box === box) return
+  frame.dataset.box = box
+  iframe.width = String(width)
+  iframe.height = String(height)
+  iframe.style.width = `${width}px`
+  iframe.style.height = `${height}px`
+}
+
 /**
  * All three embeds stay in this layer for the life of the scene.
  * Moving an iframe to a new parent makes the browser load it again, so a turn
@@ -18,6 +38,9 @@ function mapEmbedSrc(venue: Venue) {
  * paints flat through a CSS 3D transform.
  * The settled map takes pointers so it can pan and zoom. The others stay
  * inert, or a hidden frame would cover the one in front.
+ * The embed reads the iframe size once, at load, and will not refill a box
+ * that grows later. Src is assigned a frame later, after the carousel has
+ * replaced its placeholder size with the measured well.
  */
 export function VenueMapPark({
   venues,
@@ -44,13 +67,7 @@ export function VenueMapPark({
       frames.current.forEach((frame, frameIndex) => {
         if (!frame) return
         const sized = frame.dataset.ready === 'true'
-        if (usable && rect && (show || !sized)) {
-          frame.style.top = `${rect.top}px`
-          frame.style.left = `${rect.left}px`
-          frame.style.width = `${rect.width}px`
-          frame.style.height = `${rect.height}px`
-          frame.dataset.ready = 'true'
-        }
+        if (usable && rect && (show || !sized)) fitFrame(frame, rect)
         const visible = show && usable && frameIndex === index
         frame.style.pointerEvents = visible ? 'auto' : 'none'
         if (frame.firstElementChild instanceof HTMLElement) {
@@ -86,10 +103,36 @@ export function VenueMapPark({
       })
     }
 
-    paint(settled && !!slot)
-    if (!settled || !slot) return
+    const assignSrc = () => {
+      frames.current.forEach((frame) => {
+        if (!frame) return
+        const iframe = frame.firstElementChild
+        if (!(iframe instanceof HTMLIFrameElement)) return
+        const src = iframe.dataset.src
+        if (src && !iframe.getAttribute('src')) iframe.src = src
+      })
+    }
 
-    const place = () => paint(true)
+    paint(settled && !!slot)
+    // The carousel measures in this same commit and applies the real well on
+    // the next one. Loading here would bake in the 320×480 placeholder.
+    const loadId =
+      settled && slot
+        ? requestAnimationFrame(() => {
+            const rect = slot.getBoundingClientRect()
+            if (rect.width < 2 || rect.height < 2) return
+            frames.current.forEach((frame) => {
+              if (frame) fitFrame(frame, rect)
+            })
+            assignSrc()
+          })
+        : 0
+    if (!settled || !slot) return () => cancelAnimationFrame(loadId)
+
+    const place = () => {
+      paint(true)
+      assignSrc()
+    }
     const observer = new ResizeObserver(place)
     observer.observe(slot)
     const scroller = slot.closest('[data-cs-scroll]')
@@ -97,6 +140,7 @@ export function VenueMapPark({
     window.addEventListener('resize', place)
 
     return () => {
+      cancelAnimationFrame(loadId)
       fades.current.forEach((id) => cancelAnimationFrame(id))
       fades.current = []
       frames.current.forEach((frame, frameIndex) => {
@@ -119,7 +163,7 @@ export function VenueMapPark({
     >
       <iframe
         title={t('locations.mapTitle', { address: venue.address })}
-        src={mapEmbedSrc(venue)}
+        data-src={mapEmbedSrc(venue)}
         className="h-full w-full border-0"
         loading="eager"
         referrerPolicy="no-referrer-when-downgrade"

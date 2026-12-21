@@ -1,15 +1,25 @@
-import { useLayoutEffect, useEffect, type RefObject } from 'react'
+import { useLayoutEffect, useEffect, useSyncExternalStore, type RefObject } from 'react'
 import { usePrefersReducedMotion } from './media'
 import { scrollSnapPortTo } from '../lib/nav'
-import { parsePagePath, sectionId } from '../lib/paths'
+import { parsePagePath, parseVenuePath, sectionId } from '../lib/paths'
 import {
   canonicalLocationPath,
   currentSectionSlug,
   holdSectionPath,
   releaseSectionPath,
+  setAddressVenue,
+  subscribeSectionPath,
   syncSectionPathFromPort,
   writeSectionPath,
 } from '../lib/section-path'
+
+export function useVenueSlug() {
+  return useSyncExternalStore(
+    subscribeSectionPath,
+    () => parseVenuePath(location.pathname)?.venue ?? null,
+    () => null,
+  )
+}
 
 /** Keep the address bar on the scene in the snap port. Deep links jump there on load. */
 export function useSectionPath(
@@ -25,7 +35,9 @@ export function useSectionPath(
     if (canonical && location.pathname !== canonical && !location.pathname.endsWith('index.html')) {
       history.replaceState(history.state, '', `${canonical}${location.search}${location.hash}`)
     }
-    const slug = currentSectionSlug()
+    const venue = parseVenuePath(location.pathname)
+    if (venue) setAddressVenue(venue.venue)
+    const slug = venue ? 'addresses' : currentSectionSlug()
     if (!slug) return
     onDeepLink?.()
     holdSectionPath(2000)
@@ -54,8 +66,9 @@ export function useSectionPath(
     }
 
     const onPop = () => {
-      const parsed = parsePagePath(location.pathname)
-      const slug = parsed?.slug ?? ''
+      const venue = parseVenuePath(location.pathname)
+      if (venue) setAddressVenue(venue.venue)
+      const slug = venue ? 'addresses' : (parsePagePath(location.pathname)?.slug ?? '')
       holdSectionPath(reduced ? 80 : 900)
       scrollSnapPortTo(port, sectionId(slug), reduced)
       writeSectionPath(slug, 'replace')

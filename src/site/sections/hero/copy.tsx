@@ -6,6 +6,7 @@ import { useTranslation } from '../../copy'
 import { TypeScrim } from '../../components/type-scrim'
 import { useGoldShine } from '../../hooks/gold-shine'
 import { usePrefersReducedMotion } from '../../hooks/media'
+import { useVenueSlug } from '../../hooks/section-path'
 import { kickerClass, lockupClass, lockupToSupportClass, supportClass } from '../../lib/palette'
 
 function HeroKicker() {
@@ -50,6 +51,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
   )
 
   const quiet = reduced ? '' : 'opacity-0'
+  const SupportTag = useVenueSlug() ? 'p' : 'h1'
 
   return (
     <div
@@ -65,12 +67,12 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
           >
             <HeroKicker />
           </p>
-          <h1
+          <SupportTag
             data-hero-extra=""
             className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} ${quiet}`}
           >
             {t('hero.support')}
-          </h1>
+          </SupportTag>
           <SplitText
             text={t('hero.heading')}
             splitType="words"
@@ -98,9 +100,9 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
           <p className={`order-1 mb-3 sm:mb-4 ${kickerClass} opacity-0`}>
             <HeroKicker />
           </p>
-          <h1 className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
+          <SupportTag className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
             {t('hero.support')}
-          </h1>
+          </SupportTag>
           <h2 id="cs-hero-heading" className={`order-2 ${lockupClass} cs-gold-last opacity-0`}>
             {t('hero.heading')}
           </h2>

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { MapPin, Phone } from 'lucide-react'
 import { BookNightButton } from '../../components/book-night'
 import { useTranslation } from '../../copy'
+import { useVenueSlug } from '../../hooks/section-path'
 import { TelegramIcon } from '../../components/icons'
 import { FilmGrain } from '../../components/grain'
 import { ctaClass, palette } from '../../lib/palette'
@@ -11,6 +12,25 @@ const actionClass =
   `${ctaClass} inline-flex items-center justify-center gap-2 text-[var(--cs-ice)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--cs-ice)_40%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:underline-offset-4 sm:hover:underline sm:focus-visible:underline`
 
 const iconBtnClass = 'shrink-0 p-1 sm:px-1 sm:py-0'
+
+function VenueCopy({ id, name }: { id: Venue['id']; name: string }) {
+  const { t } = useTranslation()
+  const Title = useVenueSlug() ? 'h1' : 'p'
+
+  return (
+    <div className="mt-3 shrink-0 text-center sm:mt-4">
+      <Title className="font-[family-name:var(--cs-display)] text-[clamp(1.7rem,4.6vw,2.5rem)] leading-none tracking-[0.04em] text-[var(--cs-ice)]">
+        {name}
+      </Title>
+      <p className="mx-auto mt-2 max-w-[34rem] text-balance font-[family-name:var(--cs-body)] text-[0.78rem] leading-snug text-[var(--cs-caption)] sm:text-[0.9rem]">
+        {t(`venues.${id}.lead`)}
+      </p>
+      <p className="mt-1 font-[family-name:var(--cs-body)] text-[0.75rem] text-[var(--cs-ice)] sm:text-[0.8rem]">
+        {t('venues.hoursLine')}
+      </p>
+    </div>
+  )
+}
 
 export function LocationFrame({
   venues,
@@ -50,6 +70,7 @@ export function LocationFrame({
       <div className="relative z-10 flex h-full min-h-0 flex-col px-3 pt-[var(--cs-header-h)] pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-[max(calc(var(--cs-h,100svh)*0.12),env(safe-area-inset-bottom))] lg:px-20">
         <div className="mx-auto flex min-h-0 w-full max-w-[42rem] flex-1 flex-col sm:max-w-[min(42rem,68vw)]">
           {picker}
+          <VenueCopy id={venue.id} name={venue.title} />
           <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 pt-3 sm:gap-4 sm:pt-4 lg:gap-5 lg:pt-6">
             <div className="min-h-0 min-w-0 flex-1">{map}</div>
             {overlay}

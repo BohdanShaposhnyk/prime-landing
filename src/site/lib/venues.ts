@@ -2,10 +2,11 @@ import barExt from '@/site/assets/bar_ext.webp'
 import danceNeon from '@/site/assets/dance_neon.webp'
 import barInterior from '@/site/assets/bar_interior.webp'
 import { t } from '../copy/translate'
+import type { VenueSlug } from './paths'
 import { SEO_VENUES, mapsHref, type SeoVenue } from './seo'
 
 export type Venue = {
-  id: string
+  id: VenueSlug
   shortName: string
   title: string
   address: string

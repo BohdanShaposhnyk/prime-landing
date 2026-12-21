@@ -30,9 +30,9 @@ After deploy, open `https://primelounge.club/robots.txt` and confirm it allows c
 
 ## 6. Sitemap — already in the repo
 
-`public/sitemap.xml` lists only `https://primelounge.club/`. The 404 in the audit is the current live domain, before this build is attached.
+`public/sitemap.xml` lists `https://primelounge.club/`, `https://primelounge.club/pl/`, and the six venue documents (`/mennica/`, `/mokotow/`, `/wroclaw/`, and the same three under `/pl/`).
 
-After deploy, open `https://primelounge.club/sitemap.xml`. Expect 200 and that single address.
+After deploy, open `https://primelounge.club/sitemap.xml`. Expect 200 and those eight addresses.
 
 ## 7. Server and 404 page — done
 
@@ -113,7 +113,7 @@ Tell the auditor when it resolves so they can press verify.
 ## Additional
 
 1. **Booking leaves the site — skipped.** `https://prime.booking.enes.tech/` is the booking system.
-2. **A page per venue — skipped.** New site structure. The auditor still owes a content plan. How those URLs fit this one-page site is `docs/venue-pages.md`.
+2. **A page per venue — built.** `/mennica/`, `/mokotow/`, `/wroclaw/`, and the Polish twins. Service URLs are still not built. See `docs/venue-pages.md`.
 3. **Polish — skipped.** The site stays English until a second language is asked for.
 4. **Service URLs — skipped.** No `/karaoke`, `/cinema`, `/gaming`, `/bar`, or `/menu` in this pass.
 5. **Empty view-source — skipped as a prerender project.** Google runs JavaScript. The `h1` is in the first render, and the FAQ is also in the static JSON-LD.
@@ -131,7 +131,7 @@ Then, on the live domain:
 
 1. Open `https://primelounge.club/` and confirm the lock.
 2. Open `/robots.txt`. It allows crawling and lists `https://primelounge.club/sitemap.xml`.
-3. Open `/sitemap.xml`. Expect 200 and that single address.
+3. Open `/sitemap.xml`. Expect 200, the two home URLs, and the six venue URLs.
 4. Open `/index.html`. Expect a 301 to `/`.
 5. Open `/this-page-is-not-here`. Expect status 404 and the Prime page.
 6. In DNS for `primelounge.club`, add the Search Console TXT record from section 23.

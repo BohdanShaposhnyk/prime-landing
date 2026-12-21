@@ -5,7 +5,8 @@
 
 import { getLocale, localePath, questionIds, t, type Catalog } from '../copy/translate.ts'
 import { BOOKING_URL } from './booking.ts'
-import { COMPANY_NAME, COMPANY_NIP, instagramProfiles, mapsHref, seoVenues, tiktokProfile } from './seo.ts'
+import { venuePath, type VenueSlug } from './paths.ts'
+import { COMPANY_NAME, COMPANY_NIP, instagramProfiles, mapsHref, seoVenues, SITE_ORIGIN, tiktokProfile } from './seo.ts'
 
 const APP_STORE = 'https://apps.apple.com/app/senet-id/id6748773918'
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.enestech.senetid'
@@ -38,7 +39,58 @@ function el(tag: string, body: string) {
   return `<${tag}>${body}</${tag}>`
 }
 
-export function crawlMarkup() {
+function venueAddress(venue: ReturnType<typeof seoVenues>[number]) {
+  if (!venue.postalCode) {
+    return t('locations.addressLine', {
+      street: venue.streetAddress,
+      city: venue.addressLocality,
+    })
+  }
+  return `${venue.streetAddress}, ${venue.postalCode} ${venue.addressLocality}`
+}
+
+function venuePage(id: VenueSlug) {
+  const venue = seoVenues().find((item) => item.id === id)
+  if (!venue) throw new Error(`Unknown venue ${id}`)
+  const address = venueAddress(venue)
+  const home = localePath(getLocale())
+  const languages = [
+    `<a href="${esc(venuePath(id, 'en'))}" hreflang="en" lang="en">${esc(t('common.english'))}</a>`,
+    `<a href="${esc(venuePath(id, 'pl'))}" hreflang="pl" lang="pl">${esc(t('common.polish'))}</a>`,
+  ].join(' ')
+  const others = seoVenues()
+    .filter((item) => item.id !== id)
+    .map((item) => el('li', `<a href="${esc(venuePath(item.id, getLocale()))}">${esc(item.name)}</a>`))
+    .join('')
+
+  return [
+    '<main>',
+    '<header>',
+    el('p', `<a href="${esc(home)}">${esc(t('common.prime'))}</a>`),
+    el('h1', esc(venue.name)),
+    el('p', esc(t(`venues.${id}.lead`))),
+    el('p', esc(t('venues.hoursLine'))),
+    el('p', languages),
+    '</header>',
+    '<section>',
+    el('p', esc(address)),
+    el('p', `<a href="${esc(`tel:${venue.telephone}`)}">${esc(venue.telephoneLabel)}</a>`),
+    el('p', `<a href="${esc(mapsHref(venue.mapsCid))}">${esc(t('locations.openMaps', { address }))}</a>`),
+    el('p', `<a href="${esc(venue.telegram)}">${esc(t('basement.onTelegram', { name: venue.shortName }))}</a>`),
+    el('p', `<a href="${esc(venue.instagram)}">${esc(t('basement.onInstagram', { city: venue.addressLocality }))}</a>`),
+    el('p', `<a href="${esc(BOOKING_URL)}">${esc(t('common.bookNight'))}</a>`),
+    '</section>',
+    '<nav>',
+    el('h2', esc(t('venues.also'))),
+    el('ul', others),
+    '</nav>',
+    '</main>',
+  ].join('')
+}
+
+export function crawlMarkup(venueId?: VenueSlug) {
+  if (venueId) return venuePage(venueId)
+
   const zoneIds = t('zones.order') as readonly (keyof Catalog['zones']['cards'])[]
   const zones = zoneIds
     .map((id) => el('li', `${esc(t(`zones.cards.${id}.word`))}. ${esc(t(`zones.cards.${id}.line`))}`))
@@ -65,10 +117,11 @@ export function crawlMarkup() {
       street: venue.streetAddress,
       city: venue.addressLocality,
     })
+    const href = venuePath(venue.id, getLocale())
     return el(
       'li',
       [
-        el('h3', esc(venue.name)),
+        el('h3', `<a href="${esc(href)}">${esc(venue.name)}</a>`),
         el('p', esc(address)),
         el('p', `<a href="${esc(`tel:${venue.telephone}`)}">${esc(venue.telephoneLabel)}</a>`),
         el('p', `<a href="${esc(mapsHref(venue.mapsCid))}">${esc(t('locations.openMaps', { address }))}</a>`),
@@ -200,6 +253,9 @@ export function assertCrawlMarkup(html: string) {
     t('venues.mennica.street'),
     t('venues.mokotow.street'),
     t('venues.wroclaw.street'),
+    venuePath('mennica', getLocale()),
+    venuePath('mokotow', getLocale()),
+    venuePath('wroclaw', getLocale()),
     t('questions.hours.q'),
     t('facts.hours'),
     t('questions.pay.q'),
@@ -220,5 +276,32 @@ export function assertCrawlMarkup(html: string) {
       : 'Lokal gamingowy i rozrywka w Warszawie i Wrocławiu'
   if (html.includes(foreign)) {
     throw new Error(`Crawlable HTML contains the other locale: ${foreign}`)
+  }
+}
+
+/** A venue document has to name that club before JavaScript runs. */
+export function assertVenueMarkup(html: string, id: VenueSlug) {
+  const required = [
+    t(`venues.${id}.seoTitle`),
+    t(`venues.${id}.lead`),
+    t(`venues.${id}.street`),
+    t(`venues.${id}.phoneLabel`),
+    t('venues.hoursLine'),
+    venuePath(id, getLocale()),
+    `${SITE_ORIGIN}${venuePath(id, getLocale())}`,
+  ]
+  const missing = required.filter((phrase) => phrase && !html.includes(phrase) && !html.includes(esc(phrase)))
+  if (missing.length) {
+    throw new Error(`Venue HTML for ${id} is missing: ${missing.join(' | ')}`)
+  }
+  const foreign =
+    getLocale() === 'pl'
+      ? 'Gaming Lounge & Entertainment in Warsaw and Wrocław'
+      : 'Lokal gamingowy i rozrywka w Warszawie i Wrocławiu'
+  if (html.includes(foreign)) {
+    throw new Error(`Venue HTML for ${id} contains the other locale`)
+  }
+  if (html.includes(t('hero.support'))) {
+    throw new Error(`Venue HTML for ${id} still contains the homepage heading`)
   }
 }

@@ -1,8 +1,12 @@
 import { useEffect, useState, type MouseEvent, type RefObject } from 'react'
 import { useTranslation } from '../copy'
+import { getLocale } from '../copy/translate'
 import { usePrefersReducedMotion } from '../hooks/media'
+import { useVenueSlug } from '../hooks/section-path'
 import { useLocationPick } from '../lib/location-pick'
 import { HERO_ID, onSectionLinkClick, PAGE_LINKS, sectionHref } from '../lib/nav'
+import { asVenueSlug, venuePath } from '../lib/paths'
+import { plainLeftClick } from '../lib/section-path'
 import { HeroMark } from '../sections/hero/mark'
 import { LanguageSwitch } from './language-switch'
 
@@ -20,12 +24,13 @@ function MenuIcon({ open }: { open: boolean }) {
 
 function HeaderVenues() {
   const { t } = useTranslation()
-  const { id, open } = useLocationPick()
+  const { open } = useLocationPick()
+  const pathVenue = useVenueSlug()
 
   return (
     <nav aria-label={t('common.citiesLocations')} className="flex items-center">
       {t('locations.tabs').map((tab, index) => {
-        const current = tab.id === id
+        const current = pathVenue === tab.id
         return (
           <span key={tab.id} className="inline-flex items-center">
             {index > 0 ? (
@@ -33,16 +38,20 @@ function HeaderVenues() {
                 ·
               </span>
             ) : null}
-            <button
-              type="button"
-              aria-current={current ? 'true' : undefined}
-              className="inline-flex h-11 shrink-0 items-center rounded-sm px-px text-[var(--cs-ice)] transition-colors hover:text-[var(--cs-gold)] focus-visible:text-[var(--cs-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)] sm:px-1.5"
-              onClick={() => open(tab.id)}
+            <a
+              href={venuePath(asVenueSlug(tab.id), getLocale())}
+              aria-current={current ? 'page' : undefined}
+              className={`inline-flex h-11 shrink-0 items-center rounded-sm px-px no-underline transition-colors hover:text-[var(--cs-gold)] focus-visible:text-[var(--cs-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)] sm:px-1.5 ${current ? 'text-[var(--cs-gold)]' : 'text-[var(--cs-ice)]'}`}
+              onClick={(event) => {
+                if (!plainLeftClick(event)) return
+                event.preventDefault()
+                open(tab.id)
+              }}
             >
               <span className="font-[family-name:var(--cs-body)] text-[length:var(--cs-text-kicker)] tracking-[0.14em] whitespace-nowrap uppercase underline decoration-1 underline-offset-[0.35em] sm:tracking-[var(--cs-track-micro)]">
                 {tab.label}
               </span>
-            </button>
+            </a>
           </span>
         )
       })}

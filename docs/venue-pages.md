@@ -1,6 +1,6 @@
-# Venue and service pages — not built yet
+# Venue pages are built. Service pages are not.
 
-Context for the content plan the auditor still owes. Nothing here is in the build. The live shape stays the one page at `/` until that plan arrives and this work is asked for.
+`/mennica/`, `/mokotow/`, and `/wroclaw/`, plus the same three under `/pl/`, are real documents. Each cold-loads at 200 with its own title, description, canonical, heading, and paragraph. The React app is still the one scroll, opened on that club. Service URLs such as `/karaoke` are not in this build.
 
 The audit asks for two layers. First, a page each for Prime Mennica, Prime Mokotów, and Prime Wrocław, with that club’s photos, address, rates, hours, and booking. Then service URLs such as `/karaoke`, `/cinema`, `/gaming`, `/bar`, and `/menu`. The point is local search: a query like “karaoke Warsaw” needs its own result, with its own title and heading. The homepage title covers the brand and every service at once, so it is a weak match for one service in one city.
 
@@ -37,7 +37,7 @@ The HTML for each path has to contain that heading and paragraph before JavaScri
 
 These URLs are not redirects. A redirect to `/` deletes the extra result.
 
-The host rewrites the path to the app and answers 200. Today it does not. `public/.htaccess` serves `404.html` for an unknown path. `vercel.json` only redirects `/index.html` to `/`. Until the rewrite exists, opening `/mokotow` from Google or refreshing it is a 404.
+The venue documents are real files (`mennica/index.html` and the rest), so the host answers 200. They are not rewritten onto `/`. A missing slash redirects to the slashed path. `public/.htaccess` still serves `404.html` for an unknown path.
 
 `/index.html` keeps its 301 to `/`. `www` and `http` keep their redirects to `https://primelounge.club/`. Unknown paths that are not in this set still 404.
 
@@ -49,7 +49,7 @@ Zone ids already in the site: `play`, `sim`, `bar`, `karaoke`, `room`, `hall`, `
 
 The audit names root service paths (`/karaoke`, `/cinema`, `/gaming`, `/bar`, `/menu`). The layout above nests the service under the venue (`/mokotow/karaoke`). The plan should say which of those it is actually writing copy for. Build the set that has a real paragraph, not the full city × service grid.
 
-Copy stays in `src/site/copy/en.json`. Paths, venue ids, and map data stay in TypeScript. There is no second language in this work. A Polish version is a later decision, with its own URLs and its own text.
+Copy stays in `src/site/copy/en.json` and `src/site/copy/pl.json`. Paths, venue ids, and map data stay in TypeScript. The venue URLs exist in both languages. Service pages still need their own paragraphs.
 
 ## What the content plan has to bring
 

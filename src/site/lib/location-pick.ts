@@ -9,6 +9,8 @@ export const DEFAULT_VENUE_ID: VenueId = getCatalog().locations.tabs[0].id
 export type LocationPickValue = {
   id: VenueId
   setId: (id: VenueId) => void
+  /** Selects the club and puts its URL in the address bar. */
+  pick: (id: VenueId) => void
   /** Scrolls to the locations scene. A venue id opens that club. */
   open: (id?: VenueId) => void
 }
