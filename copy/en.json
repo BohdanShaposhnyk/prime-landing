@@ -7,6 +7,10 @@
     "clubCode": "PRIME",
     "birthdayAmount": "300",
     "studentRate": "33%",
+    "cashbackRate": "20%",
+    "regularRate": "100%",
+    "packRate": "77%",
+    "hourFrom": "9",
     "currency": "zł",
     "hours": "16:00-03:00"
   },
@@ -115,28 +119,52 @@
   "offers": {
     "titlePrime": "Prime",
     "titleRest": "welcome",
-    "support": "New guests and birthdays, on the house.",
+    "support": "Seven perks. One night. They work as one combo.",
     "leadIn": "Come on in and",
     "srVerbs": "Come on in and play, watch, drink, chill, or sing",
     "verbs": ["PLAY", "WATCH", "DRINK", "CHILL", "SING"],
     "items": [
       {
-        "id": "welcome",
-        "kicker": "New guests",
+        "id": "hour",
         "figure": "1",
         "unit": "h",
-        "lead": "Your first hour",
-        "rest": "is free.",
-        "note": "For every new guest."
+        "line": "Your first hour is free."
+      },
+      {
+        "id": "cashback",
+        "figure": "{cashbackRate}",
+        "unit": "",
+        "line": "Cashback up to {cashbackRate}."
+      },
+      {
+        "id": "regular",
+        "figure": "{regularRate}",
+        "unit": "",
+        "line": "Regular guests save up to {regularRate}."
+      },
+      {
+        "id": "packs",
+        "figure": "{packRate}",
+        "unit": "",
+        "line": "Hour packages save up to {packRate}."
+      },
+      {
+        "id": "rate",
+        "figure": "{hourFrom}",
+        "unit": "{currency}",
+        "line": "PC time from {hourFrom} {currency} an hour."
       },
       {
         "id": "birthday",
-        "kicker": "Birthday",
         "figure": "{birthdayAmount}",
         "unit": "{currency}",
-        "lead": "On your PC balance,",
-        "rest": "the day you celebrate.",
-        "note": "Show ID that your birthday is today."
+        "line": "{birthdayAmount} {currency} on your birthday."
+      },
+      {
+        "id": "luck",
+        "figure": "LUCK",
+        "unit": "",
+        "line": "Try your luck and the venue pays the bill."
       }
     ]
   },
@@ -278,7 +306,7 @@
     },
     "deals": {
       "q": "What discounts are on?",
-      "a": "New guests get the first hour free. Birthdays get <em>{birthdayAmount} {currency}</em> on the PC balance when you show ID that your birthday is today. Students get <em>{studentRate}</em> off with a valid student card."
+      "a": "New guests get the first hour free. Cashback goes up to <em>{cashbackRate}</em>. Regular guests save up to <em>{regularRate}</em>, and hour packages up to <em>{packRate}</em>. PC time starts from <em>{hourFrom} {currency}</em> an hour. Birthdays get <em>{birthdayAmount} {currency}</em>. Try your luck and the venue pays the bill. Students get <em>{studentRate}</em> off with a valid student card."
     },
     "pay": {
       "q": "Where are you, and how do I pay?",

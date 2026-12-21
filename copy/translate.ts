@@ -61,6 +61,7 @@ function readPageLocale(): Locale {
   if (lang === 'pl' || lang.startsWith('pl-')) return 'pl'
   const path = root.location?.pathname ?? ''
   if (path === '/pl' || path.startsWith('/pl/')) return 'pl'
+  if (path === '/pl/index.html') return 'pl'
   return 'en'
 }
 

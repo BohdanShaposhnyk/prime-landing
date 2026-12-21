@@ -2,4 +2,8 @@ RewriteEngine On
 RewriteRule ^index\.html/?$ https://primelounge.club/? [R=301,L]
 RewriteRule ^pl$ https://primelounge.club/pl/ [R=301,L]
 RewriteRule ^pl/index\.html/?$ https://primelounge.club/pl/ [R=301,L]
+RewriteRule ^(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)$ https://primelounge.club/$1/ [R=301,L]
+RewriteRule ^pl/(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)$ https://primelounge.club/pl/$1/ [R=301,L]
+RewriteRule ^(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)/$ /index.html [L]
+RewriteRule ^pl/(zones|offers|events|addresses|reviews|questions|atmosphere|app|contact)/$ /pl/index.html [L]
 ErrorDocument 404 /404.html
