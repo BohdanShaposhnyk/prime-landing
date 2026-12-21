@@ -7,6 +7,10 @@
     "clubCode": "PRIME",
     "birthdayAmount": "300",
     "studentRate": "33%",
+    "cashbackRate": "20%",
+    "regularRate": "100%",
+    "packRate": "77%",
+    "hourFrom": "9",
     "currency": "zł",
     "hours": "16:00–03:00"
   },
@@ -115,28 +119,52 @@
   "offers": {
     "titlePrime": "Prime",
     "titleRest": "na start",
-    "support": "Nowi goście i urodziny — na nasz koszt.",
+    "support": "Siedem bonusów. Jedno combo na wieczór.",
     "leadIn": "Wejdź i",
     "srVerbs": "Wejdź i graj, oglądaj, pij, odpoczywaj albo śpiewaj",
     "verbs": ["GRAJ", "OGLĄDAJ", "PIJ", "ODPOCZYWAJ", "ŚPIEWAJ"],
     "items": [
       {
-        "id": "welcome",
-        "kicker": "Nowi goście",
+        "id": "hour",
         "figure": "1",
         "unit": "h",
-        "lead": "Pierwsza godzina",
-        "rest": "gratis.",
-        "note": "Dla każdego nowego gościa."
+        "line": "Pierwsza godzina gratis."
+      },
+      {
+        "id": "cashback",
+        "figure": "{cashbackRate}",
+        "unit": "",
+        "line": "Cashback do {cashbackRate}."
+      },
+      {
+        "id": "regular",
+        "figure": "{regularRate}",
+        "unit": "",
+        "line": "Stali goście — zniżka do {regularRate}."
+      },
+      {
+        "id": "packs",
+        "figure": "{packRate}",
+        "unit": "",
+        "line": "Pakiety godzin — zniżka do {packRate}."
+      },
+      {
+        "id": "rate",
+        "figure": "{hourFrom}",
+        "unit": "{currency}",
+        "line": "PC od {hourFrom} {currency} za godzinę."
       },
       {
         "id": "birthday",
-        "kicker": "Urodziny",
         "figure": "{birthdayAmount}",
         "unit": "{currency}",
-        "lead": "Na konto PC,",
-        "rest": "w dniu urodzin.",
-        "note": "Pokaż dowód, że dziś masz urodziny."
+        "line": "Prezent na urodziny."
+      },
+      {
+        "id": "luck",
+        "figure": "LOS",
+        "unit": "",
+        "line": "Spróbuj szczęścia, a lokal opłaci rachunek."
       }
     ]
   },
@@ -278,7 +306,7 @@
     },
     "deals": {
       "q": "Jakie są zniżki?",
-      "a": "Nowi goście dostają pierwszą godzinę gratis. W urodziny na konto PC wpada <em>{birthdayAmount} {currency}</em>, gdy pokażesz dowód, że dziś masz urodziny. Studenci z ważną legitymacją mają <em>{studentRate}</em> zniżki."
+      "a": "Nowi goście dostają pierwszą godzinę gratis. Cashback sięga <em>{cashbackRate}</em>. Stali goście oszczędzają do <em>{regularRate}</em>, a pakiety godzin do <em>{packRate}</em>. PC zaczyna się od <em>{hourFrom} {currency}</em> za godzinę. W urodziny wpada <em>{birthdayAmount} {currency}</em>. Spróbuj szczęścia, a lokal opłaci rachunek. Studenci z ważną legitymacją mają <em>{studentRate}</em> zniżki."
     },
     "pay": {
       "q": "Gdzie jesteście i jak zapłacić?",

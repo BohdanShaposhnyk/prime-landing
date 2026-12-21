@@ -34,7 +34,7 @@ Snap scenes: hero, zones, offers, events, locations, reviews, atmosphere, app, b
 
 Zones (`src/site/sections/zones`) is the main list of services: play zone, sim racing, bar, karaoke, private room, cinema hall, and hookah. The header and footer label it Zones.
 
-Offers (`src/site/sections/offers.tsx`) is the welcome and birthday split. The header and footer label it Offers.
+Offers (`src/site/sections/offers.tsx`) is the welcome combo: first hour, cashback, regular-guest and package discounts, hourly rate, birthday gift, and the luck bill. The header and footer label it Offers.
 
 Addresses in the header and footer opens locations (`src/site/sections/locations`).
 

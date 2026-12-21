@@ -8,16 +8,16 @@ import { GoldWord } from '../components/gold-word'
 import { useInView } from '../hooks/in-view'
 import { usePrefersReducedMotion } from '../hooks/media'
 import { useSceneParallax } from '../hooks/scene-parallax'
-import { kickerClass, lockupClass, sceneVeilClass, supportClass, violet } from '../lib/palette'
+import { lockupClass, sceneVeilClass, supportClass, violet } from '../lib/palette'
 
 const amountClass =
-  'font-[family-name:var(--cs-display)] text-[clamp(2.75rem,12vw,3.6rem)] leading-none tracking-[var(--cs-track-display)] text-[var(--cs-ice)] md:text-[clamp(3.2rem,6.4vw,4.8rem)]'
+  'font-[family-name:var(--cs-display)] text-[length:var(--cs-offers-figure)] leading-none tracking-[var(--cs-track-display)] text-[var(--cs-ice)]'
+
+const unitClass =
+  'mb-[0.06em] font-[family-name:var(--cs-body)] text-[length:var(--cs-offers-unit)] leading-none font-medium text-[var(--cs-gold)]'
 
 const lineClass =
-  'font-[family-name:var(--cs-body)] text-[0.92rem] leading-snug font-normal text-[var(--cs-ice)] sm:text-[1.08rem]'
-
-const noteClass =
-  'font-[family-name:var(--cs-body)] text-[0.78rem] leading-snug text-[var(--cs-caption)]'
+  'font-[family-name:var(--cs-body)] text-[length:var(--cs-offers-line)] leading-snug font-normal text-[var(--cs-ice)]'
 
 /** Same violet / ice pair as the hero MoltenMetal accents, on a near-black field. */
 const SLAT_BG = '#07060C'
@@ -98,7 +98,7 @@ function OfferCard({
       edgeSensitivity={GLOW.edgeSensitivity}
       glowColor={GLOW.glowColor}
       backgroundColor="rgba(10, 8, 18, 0.28)"
-      borderRadius={22}
+      borderRadius={16}
       glowRadius={GLOW.glowRadius}
       glowIntensity={0.55}
       coneSpread={GLOW.coneSpread}
@@ -106,19 +106,15 @@ function OfferCard({
       colors={[...GLOW.colors]}
       fillOpacity={0}
     >
-      <div data-offers-card className="flex flex-col justify-start px-5 py-[var(--cs-offers-card-py)] text-left md:px-8 lg:px-9">
-        <p className={kickerClass}>{offer.kicker}</p>
-        <p className="mt-1.5 flex items-end gap-[0.3em] sm:mt-3">
+      <div
+        data-offers-card
+        className="flex h-full flex-col justify-start px-[var(--cs-offers-card-px)] py-[var(--cs-offers-card-py)] text-left"
+      >
+        <p className="flex items-end gap-[0.22em]">
           <span className={amountClass}>{offer.figure}</span>
-          <span className="mb-[0.08em] font-[family-name:var(--cs-body)] text-[clamp(1.15rem,2vw,1.4rem)] leading-none font-medium text-[var(--cs-gold)]">
-            {offer.unit}
-          </span>
+          {offer.unit ? <span className={unitClass}>{offer.unit}</span> : null}
         </p>
-        <p className={`mt-2 sm:mt-3 ${lineClass}`}>
-          <span className="block">{offer.lead}</span>
-          <span className="block">{offer.rest}</span>
-        </p>
-        <p className={`mt-1.5 ${noteClass}`}>{offer.note}</p>
+        <p className={`mt-[var(--cs-offers-line-mt)] ${lineClass}`}>{offer.line}</p>
       </div>
     </BorderGlow>
   )
@@ -159,9 +155,12 @@ export default function Offers() {
       <div className="relative z-20 flex h-full min-h-0 flex-col">
         <div className="relative flex min-h-0 flex-1 flex-col md:grid md:grid-cols-2">
           <OffersCopy />
-          <ul className="cs-px-mid relative flex min-h-0 flex-1 flex-col justify-center gap-[var(--cs-offers-card-gap)] px-5 pb-[var(--cs-offers-list-pb)] sm:px-8 md:h-full md:flex-none md:justify-center md:pt-[var(--cs-header-h)] md:pr-8 md:pl-6 lg:pr-12 lg:pl-8">
-            {offers.map((offer) => (
-              <li key={offer.id} className="min-w-0">
+          <ul className="cs-px-mid relative grid min-h-0 flex-1 grid-cols-2 content-center gap-[var(--cs-offers-card-gap)] px-5 pb-[var(--cs-offers-list-pb)] sm:px-8 md:flex md:h-full md:flex-none md:flex-col md:justify-center md:pt-[var(--cs-header-h)] md:pr-8 md:pl-6 lg:pr-12 lg:pl-8">
+            {offers.map((offer, index) => (
+              <li
+                key={offer.id}
+                className={`min-w-0 ${index === offers.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}
+              >
                 <OfferCard offer={offer} animated={sweep} />
               </li>
             ))}

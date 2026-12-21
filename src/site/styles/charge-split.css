@@ -291,40 +291,52 @@ html.cs-snap-root body {
 /* Offers is one port. Steps, card padding, and the flap are variables so a
    short port can tighten them without the column growing a scrollbar. */
 [data-scene='offers'] {
-  --cs-offers-step: clamp(1rem, 2.2svh, 1.5rem);
-  --cs-offers-card-gap: clamp(0.75rem, 2svh, 1.15rem);
-  --cs-offers-card-py: 1rem;
-  --cs-offers-list-pb: clamp(1.25rem, 4svh, 2.5rem);
-  --cs-offers-col-pb: 0px;
-  --cs-offers-flap: clamp(2.15rem, 4.4vw, 2.85rem);
+  --cs-offers-step: clamp(0.4rem, 1.15svh, 0.8rem);
+  --cs-offers-card-gap: clamp(0.28rem, 0.85svh, 0.48rem);
+  --cs-offers-card-py: 0.42rem;
+  --cs-offers-card-px: 0.65rem;
+  --cs-offers-list-pb: clamp(0.45rem, 1.6svh, 0.9rem);
+  --cs-offers-col-pb: 0.2rem;
+  --cs-offers-flap: clamp(1.6rem, 4vw, 2.2rem);
+  --cs-offers-figure: clamp(1.5rem, 6.8vw, 1.95rem);
+  --cs-offers-unit: 0.76rem;
+  --cs-offers-line: 0.76rem;
+  --cs-offers-line-mt: 0.16rem;
 }
 @media (min-width: 768px) {
   [data-scene='offers'] {
-    --cs-offers-step: clamp(1.15rem, 2.6svh, 2.25rem);
-    --cs-offers-card-gap: 1rem;
-    --cs-offers-card-py: 1.5rem;
-    --cs-offers-list-pb: clamp(1.5rem, 4svh, 3rem);
-    --cs-offers-col-pb: clamp(1.5rem, 4svh, 3rem);
+    --cs-offers-step: clamp(0.85rem, 2.2svh, 1.6rem);
+    --cs-offers-card-gap: clamp(0.4rem, 1.1svh, 0.65rem);
+    --cs-offers-card-py: 0.55rem;
+    --cs-offers-card-px: 0.95rem;
+    --cs-offers-list-pb: clamp(1rem, 3svh, 2rem);
+    --cs-offers-col-pb: clamp(1rem, 3svh, 2rem);
+    --cs-offers-figure: clamp(1.7rem, 3.2vw, 2.35rem);
+    --cs-offers-unit: 0.88rem;
+    --cs-offers-line: 0.92rem;
+    --cs-offers-line-mt: 0.22rem;
   }
 }
 @media (min-width: 1024px) {
   [data-scene='offers'] {
-    --cs-offers-card-py: 1.75rem;
+    --cs-offers-card-py: 0.65rem;
+    --cs-offers-card-px: 1.1rem;
+    --cs-offers-figure: clamp(1.9rem, 2.8vw, 2.55rem);
+    --cs-offers-line: 0.98rem;
   }
 }
 @media (max-height: 720px) {
   [data-scene='offers'] {
-    --cs-offers-step: 0.45rem;
-    --cs-offers-card-gap: 0.4rem;
-    --cs-offers-card-py: 0.4rem;
-    --cs-offers-list-pb: 0.45rem;
-    --cs-offers-col-pb: 0.35rem;
-    --cs-offers-flap: 1.75rem;
-  }
-  [data-scene='offers'] [data-offers-card] p {
-    margin-top: 0.2rem;
-  }
-  [data-scene='offers'] [data-offers-card] p:first-child {
-    margin-top: 0;
+    --cs-offers-step: 0.35rem;
+    --cs-offers-card-gap: 0.28rem;
+    --cs-offers-card-py: 0.32rem;
+    --cs-offers-card-px: 0.55rem;
+    --cs-offers-list-pb: 0.35rem;
+    --cs-offers-col-pb: 0.25rem;
+    --cs-offers-flap: 1.55rem;
+    --cs-offers-figure: 1.4rem;
+    --cs-offers-unit: 0.7rem;
+    --cs-offers-line: 0.7rem;
+    --cs-offers-line-mt: 0.12rem;
   }
 }

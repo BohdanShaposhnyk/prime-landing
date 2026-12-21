@@ -49,10 +49,8 @@ export function crawlMarkup() {
       el(
         'li',
         [
-          el('h3', esc(offer.kicker)),
-          el('p', `${esc(offer.figure)} ${esc(offer.unit)}`),
-          el('p', `${esc(offer.lead)} ${esc(offer.rest)}`),
-          el('p', esc(offer.note)),
+          el('h3', `${esc(offer.figure)}${offer.unit ? ` ${esc(offer.unit)}` : ''}`),
+          el('p', esc(offer.line)),
         ].join(''),
       ),
     )
@@ -197,7 +195,7 @@ export function assertCrawlMarkup(html: string) {
     t('zones.cards.karaoke.line'),
     t('zones.cards.hall.line'),
     t('zones.cards.hookah.line'),
-    t('offers.items')[0]?.lead ?? '',
+    t('offers.items')[0]?.line ?? '',
     t('offers.items')[1]?.figure ?? '',
     t('venues.mennica.street'),
     t('venues.mokotow.street'),
