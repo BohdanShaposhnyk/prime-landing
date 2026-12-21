@@ -3,9 +3,9 @@
  * or video. The host serves this file as-is. React leaves the node in place.
  */
 
-import { questionIds, t, type Catalog } from '../copy/translate.ts'
+import { getLocale, localePath, questionIds, t, type Catalog } from '../copy/translate.ts'
 import { BOOKING_URL } from './booking.ts'
-import { COMPANY_NAME, COMPANY_NIP, INSTAGRAMS, SEO_VENUES, TIKTOK, mapsHref } from './seo.ts'
+import { COMPANY_NAME, COMPANY_NIP, instagramProfiles, mapsHref, seoVenues, tiktokProfile } from './seo.ts'
 
 const APP_STORE = 'https://apps.apple.com/app/senet-id/id6748773918'
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.enestech.senetid'
@@ -62,7 +62,7 @@ export function crawlMarkup() {
     .map((alt) => el('li', esc(alt)))
     .join('')
 
-  const venues = SEO_VENUES.map((venue) => {
+  const venues = seoVenues().map((venue) => {
     const address = t('locations.addressLine', {
       street: venue.streetAddress,
       city: venue.addressLocality,
@@ -100,23 +100,33 @@ export function crawlMarkup() {
     .map((id) => el('li', el('h3', esc(t(`questions.${id}.q`))) + el('p', rich(t(`questions.${id}.a`)))))
     .join('')
 
-  const instagrams = INSTAGRAMS.map(
-    (profile) => `<a href="${esc(profile.href)}">${esc(profile.city)}</a>`,
-  ).join(' ')
+  const instagrams = instagramProfiles()
+    .map((profile) => `<a href="${esc(profile.href)}">${esc(profile.city)}</a>`)
+    .join(' ')
+
+  const languages = [
+    `<a href="${esc(localePath('en'))}" hreflang="en" lang="en">${esc(t('common.english'))}</a>`,
+    `<a href="${esc(localePath('pl'))}" hreflang="pl" lang="pl">${esc(t('common.polish'))}</a>`,
+  ].join(' ')
 
   const year = new Date().getFullYear()
+  const tiktok = tiktokProfile()
 
   return [
     '<main>',
     '<header>',
     el(
       'p',
-      `${esc(t('hero.kickerLead'))} ${esc(t('hero.kickerMark'))} ${esc(t('hero.kickerTail'))}`,
+      [t('hero.kickerLead'), t('hero.kickerMark'), t('hero.kickerTail')]
+        .filter(Boolean)
+        .map(esc)
+        .join(' '),
     ),
     el('h1', esc(t('hero.support'))),
     el('h2', esc(t('hero.heading'))),
     el('p', esc(t('hero.mark'))),
     el('p', esc(t('common.bookNight'))),
+    el('p', languages),
     '</header>',
     '<section>',
     el('h2', esc(t('zones.srHeading'))),
@@ -129,7 +139,12 @@ export function crawlMarkup() {
     el('ul', offers),
     '</section>',
     '<section>',
-    el('h2', `${esc(t('events.titlePrime'))} ${esc(t('events.titleRest'))}`),
+    el(
+      'h2',
+      getLocale() === 'pl'
+        ? `${esc(t('events.titleRest'))} ${esc(t('events.titlePrime'))}`
+        : `${esc(t('events.titlePrime'))} ${esc(t('events.titleRest'))}`,
+    ),
     el('p', esc(t('events.support'))),
     el('ul', photos),
     '</section>',
@@ -166,7 +181,7 @@ export function crawlMarkup() {
       `<a href="${esc(`mailto:${t('basement.franchiseMail')}`)}">${esc(t('basement.franchiseMail'))}</a>`,
     ),
     el('p', instagrams),
-    el('p', `<a href="${esc(TIKTOK.href)}">${esc(TIKTOK.label)}</a>`),
+    el('p', `<a href="${esc(tiktok.href)}">${esc(tiktok.label)}</a>`),
     el('p', esc(t('basement.copyright', { year, company: COMPANY_NAME, nip: COMPANY_NIP }))),
     '</footer>',
     '</main>',
@@ -192,11 +207,20 @@ export function assertCrawlMarkup(html: string) {
     t('questions.pay.q'),
     t('reviews.items')[0]?.quote.slice(0, 48) ?? '',
     t('app.label'),
-    'SENET is the partner app',
+    t('app.body').replace(/<\/?(?:em|booking)>/g, '').slice(0, 32),
     t('basement.franchiseMail'),
+    t('common.english'),
+    t('common.polish'),
   ]
   const missing = required.filter((phrase) => phrase && !html.includes(esc(phrase)))
   if (missing.length) {
     throw new Error(`Crawlable HTML is missing: ${missing.join(' | ')}`)
+  }
+  const foreign =
+    getLocale() === 'pl'
+      ? 'Gaming Lounge & Entertainment in Warsaw and Wrocław'
+      : 'Lokal gamingowy i rozrywka w Warszawie i Wrocławiu'
+  if (html.includes(foreign)) {
+    throw new Error(`Crawlable HTML contains the other locale: ${foreign}`)
   }
 }

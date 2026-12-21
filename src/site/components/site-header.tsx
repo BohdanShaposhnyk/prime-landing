@@ -4,6 +4,7 @@ import { usePrefersReducedMotion } from '../hooks/media'
 import { useLocationPick } from '../lib/location-pick'
 import { PAGE_LINKS, scrollSnapPortTo } from '../lib/nav'
 import { HeroMark } from '../sections/hero/mark'
+import { LanguageSwitch } from './language-switch'
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -102,6 +103,7 @@ export function SiteHeader({
           </button>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <HeaderVenues />
+            <LanguageSwitch className="hidden sm:flex" />
             <button
               type="button"
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--cs-ice)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
@@ -132,6 +134,9 @@ export function SiteHeader({
                 </button>
               </li>
             ))}
+            <li className="sm:hidden">
+              <LanguageSwitch className="flex px-3 py-2" />
+            </li>
           </ul>
         </nav>
       </header>

@@ -62,7 +62,7 @@ function OffersCopy() {
           aria-hidden
           words={[...verbs]}
           loop
-          charset="alpha"
+          charset="AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ"
           padTo={padTo}
           flipsPerChar={5}
           flipDuration={0.1}

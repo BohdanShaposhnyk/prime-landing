@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react'
-import catalog from '../copy/en.json' with { type: 'json' }
+import { getCatalog, type Catalog } from '../copy/translate'
 
-export type VenueId = (typeof catalog.locations.tabs)[number]['id']
+export type VenueId = Catalog['locations']['tabs'][number]['id']
 
 export const ADDRESSES_ID = 'cs-nav-addresses'
-export const DEFAULT_VENUE_ID: VenueId = catalog.locations.tabs[0].id
+export const DEFAULT_VENUE_ID: VenueId = getCatalog().locations.tabs[0].id
 
 export type LocationPickValue = {
   id: VenueId

@@ -6,7 +6,10 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/index.html/", "destination": "/", "permanent": true }
+    { "source": "/index.html/", "destination": "/", "permanent": true },
+    { "source": "/pl", "destination": "/pl/", "permanent": true },
+    { "source": "/pl/index.html", "destination": "/pl/", "permanent": true },
+    { "source": "/pl/index.html/", "destination": "/pl/", "permanent": true }
   ],
   "headers": [
     {

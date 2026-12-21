@@ -31,7 +31,7 @@ Franchise opens a Gmail draft from the basement. The address sits under the band
 
 ## Prose
 
-User-facing English lives only in `src/site/copy/en.json`. That includes headings, body, buttons, alt text, aria labels, nav labels, review quotes, and the SEO title and description.
+User-facing copy lives in `src/site/copy/en.json` and `src/site/copy/pl.json`. English is `/`. Polish is `/pl/`. That includes headings, body, buttons, alt text, aria labels, nav labels, review quotes, and the SEO title and description.
 
 Components use `const { t, rich } = useTranslation()` from `src/site/copy`. Non-React modules, including `seo.ts`, import `t` from `src/site/copy/translate.ts`.
 
@@ -49,7 +49,7 @@ URLs, image imports, DOM ids, coordinates, E.164 phones, map cids, and motion nu
 
 ## Hard constraints
 
-- Mobile-first; English microcopy only, in `src/site/copy/en.json`. No second locale and no language switcher unless asked
+- Mobile-first; English at `/` from `src/site/copy/en.json`, Polish at `/pl/` from `src/site/copy/pl.json`. Language switcher uses real links.
 - Motion uses GSAP and the pieces in `src/site/bits`
 - `instagram_ref/` is moodboard only — don’t import it unless the still is already in `src/site/assets`
 - Keep `pnpm lint` and `pnpm build` green

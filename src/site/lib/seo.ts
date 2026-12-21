@@ -1,11 +1,10 @@
-/** Crawlable head for https://primelounge.club/. Injected into index.html by Vite. */
+/** Crawlable head for https://primelounge.club/. Injected into each locale HTML file by Vite. */
 
-import { questionIds, t } from '../copy/translate.ts'
+import { getLocale, localePath, questionIds, t, type Locale } from '../copy/translate.ts'
 
 export const SITE_ORIGIN = 'https://primelounge.club'
 export const SITE_URL = `${SITE_ORIGIN}/`
-export const SITE_TITLE = t('seo.title')
-export const SITE_DESCRIPTION = t('seo.description')
+export const PL_URL = `${SITE_ORIGIN}/pl/`
 
 export const COMPANY_NAME = 'Prime Cyber Lounge Sp. z o.o.'
 /** Polish NIP. The VAT id is the same number with the PL prefix. */
@@ -13,28 +12,43 @@ export const COMPANY_NIP = '5273090507'
 export const COMPANY_VAT_ID = `PL${COMPANY_NIP}`
 
 const ORGANIZATION_ID = `${SITE_URL}#organization`
-const WEBSITE_ID = `${SITE_URL}#website`
 const SITE_NAME = 'Prime'
 
-export const INSTAGRAMS = [
-  {
-    id: 'warsaw' as const,
-    handle: 'prime_warsaw',
-    city: t('common.warsaw'),
-    href: 'https://www.instagram.com/prime_warsaw/' as const,
-  },
-  {
-    id: 'wroclaw' as const,
-    handle: 'prime_wroclaw',
-    city: t('common.wroclaw'),
-    href: 'https://www.instagram.com/prime_wroclaw/' as const,
-  },
-]
-
-export const TIKTOK = {
-  label: t('basement.tiktok'),
-  href: 'https://www.tiktok.com/@primelounge.club' as const,
+export type InstagramProfile = {
+  id: 'warsaw' | 'wroclaw'
+  handle: 'prime_warsaw' | 'prime_wroclaw'
+  city: string
+  href: 'https://www.instagram.com/prime_warsaw/' | 'https://www.instagram.com/prime_wroclaw/'
 }
+
+export function instagramProfiles(): InstagramProfile[] {
+  return [
+    {
+      id: 'warsaw',
+      handle: 'prime_warsaw',
+      city: t('common.warsaw'),
+      href: 'https://www.instagram.com/prime_warsaw/',
+    },
+    {
+      id: 'wroclaw',
+      handle: 'prime_wroclaw',
+      city: t('common.wroclaw'),
+      href: 'https://www.instagram.com/prime_wroclaw/',
+    },
+  ]
+}
+
+/** Built for the document locale. Node SEO calls `instagramProfiles()` after `setLocale`. */
+export const INSTAGRAMS = instagramProfiles()
+
+export function tiktokProfile() {
+  return {
+    label: t('basement.tiktok'),
+    href: 'https://www.tiktok.com/@primelounge.club' as const,
+  }
+}
+
+export const TIKTOK = tiktokProfile()
 
 export type SeoVenue = {
   id: 'mennica' | 'mokotow' | 'wroclaw'
@@ -47,7 +61,7 @@ export type SeoVenue = {
   telephone: string
   telephoneLabel: string
   telegram: string
-  instagram: (typeof INSTAGRAMS)[number]['href']
+  instagram: InstagramProfile['href']
   /** Google listing id. The address link and the map embed both use it. */
   mapsCid: string
   latitude: number
@@ -68,7 +82,7 @@ const VENUE_DATA: Record<
   {
     telephone: string
     telegram: string
-    instagram: (typeof INSTAGRAMS)[number]['href']
+    instagram: InstagramProfile['href']
     mapsCid: string
     latitude: number
     longitude: number
@@ -103,24 +117,27 @@ const VENUE_DATA: Record<
   },
 }
 
-export const SEO_VENUES: SeoVenue[] = VENUE_IDS.map((id) => {
-  const data = VENUE_DATA[id]
-  return {
-    id,
-    shortName: t(`venues.${id}.shortName`),
-    name: t(`venues.${id}.name`),
-    streetAddress: t(`venues.${id}.street`),
-    addressLocality: t(`venues.${id}.city`),
-    telephoneLabel: t(`venues.${id}.phoneLabel`),
-    ...data,
-  }
-})
+export function seoVenues(): SeoVenue[] {
+  return VENUE_IDS.map((id) => {
+    const data = VENUE_DATA[id]
+    return {
+      id,
+      shortName: t(`venues.${id}.shortName`),
+      name: t(`venues.${id}.name`),
+      streetAddress: t(`venues.${id}.street`),
+      addressLocality: t(`venues.${id}.city`),
+      telephoneLabel: t(`venues.${id}.phoneLabel`),
+      ...data,
+    }
+  })
+}
 
-const SAME_AS = [
-  ...INSTAGRAMS.map((profile) => profile.href),
-  TIKTOK.href,
-  ...SEO_VENUES.map((venue) => venue.telegram),
-]
+/** Built for the document locale. Node SEO calls `seoVenues()` after `setLocale`. */
+export const SEO_VENUES: SeoVenue[] = seoVenues()
+
+export function pageUrl(locale: Locale = getLocale()) {
+  return `${SITE_ORIGIN}${localePath(locale)}`
+}
 
 function attr(value: string) {
   return value
@@ -134,6 +151,13 @@ function plain(value: string) {
 }
 
 function structuredData() {
+  const url = pageUrl()
+  const websiteId = `${url}#website`
+  const venues = seoVenues()
+  const profiles = instagramProfiles()
+  const tiktok = tiktokProfile()
+  const sameAs = [...profiles.map((profile) => profile.href), tiktok.href, ...venues.map((venue) => venue.telegram)]
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -144,19 +168,21 @@ function structuredData() {
         url: SITE_URL,
         logo: `${SITE_ORIGIN}/logo.png`,
         vatID: COMPANY_VAT_ID,
-        sameAs: SAME_AS,
+        sameAs,
       },
       {
         '@type': 'WebSite',
-        '@id': WEBSITE_ID,
+        '@id': websiteId,
         name: SITE_NAME,
-        url: SITE_URL,
+        url,
+        inLanguage: t('meta.lang'),
         publisher: { '@id': ORGANIZATION_ID },
       },
       {
         '@type': 'FAQPage',
-        '@id': `${SITE_URL}#faq`,
-        isPartOf: { '@id': WEBSITE_ID },
+        '@id': `${url}#faq`,
+        inLanguage: t('meta.lang'),
+        isPartOf: { '@id': websiteId },
         mainEntity: questionIds.map((id) => ({
           '@type': 'Question',
           name: t(`questions.${id}.q`),
@@ -166,11 +192,11 @@ function structuredData() {
           },
         })),
       },
-      ...SEO_VENUES.map((venue) => ({
+      ...venues.map((venue) => ({
         '@type': 'EntertainmentBusiness',
-        '@id': `${SITE_URL}#${venue.id}`,
+        '@id': `${url}#${venue.id}`,
         name: venue.name,
-        url: `${SITE_URL}#${venue.id}`,
+        url: `${url}#${venue.id}`,
         telephone: venue.telephone,
         sameAs: [venue.instagram, venue.telegram],
         parentOrganization: { '@id': ORGANIZATION_ID },
@@ -192,27 +218,40 @@ function structuredData() {
   }
 }
 
+function hreflangLinks() {
+  return [
+    `<link rel="alternate" hreflang="en" href="${SITE_URL}" />`,
+    `<link rel="alternate" hreflang="pl" href="${PL_URL}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}" />`,
+  ]
+}
+
 /** Tags injected before `</head>`. Social crawlers read this HTML and do not run JS. */
 export function headMarkup() {
-  const title = attr(SITE_TITLE)
-  const description = attr(SITE_DESCRIPTION)
+  const title = attr(t('seo.title'))
+  const description = attr(t('seo.description'))
+  const url = pageUrl()
   const image = `${SITE_ORIGIN}/og.jpg`
+  const locale = t('meta.ogLocale')
+  const alternateLocale = getLocale() === 'pl' ? 'en_US' : 'pl_PL'
   const json = JSON.stringify(structuredData()).replaceAll('<', '\\u003c')
 
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
     `<meta name="robots" content="index, follow" />`,
-    `<link rel="canonical" href="${SITE_URL}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...hreflangLinks(),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${attr(SITE_NAME)}" />`,
-    `<meta property="og:url" content="${SITE_URL}" />`,
+    `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:locale" content="${attr(t('meta.ogLocale'))}" />`,
+    `<meta property="og:locale" content="${attr(locale)}" />`,
+    `<meta property="og:locale:alternate" content="${attr(alternateLocale)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,

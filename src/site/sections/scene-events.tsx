@@ -3,7 +3,7 @@ import DotField from '@/site/bits/DotField'
 import FlexCarousel, { type FlexCarouselItem } from '@/site/bits/FlexCarousel'
 import { BookNightButton } from '../components/book-night'
 import { useTranslation } from '../copy'
-import { orderedIds, t, type Catalog } from '../copy/translate'
+import { getLocale, orderedIds, t, type Catalog } from '../copy/translate'
 import { GoldWord } from '../components/gold-word'
 import { usePrefersReducedMotion } from '../hooks/media'
 import { useSceneParallax } from '../hooks/scene-parallax'
@@ -85,7 +85,15 @@ export default function SceneEvents() {
       <div aria-hidden className={sceneVeilClass} />
       <header className="cs-px-copy relative z-20 shrink-0 px-5 pt-[var(--cs-header-h)] text-center sm:px-8">
         <h2 id="cs-events-title" className={lockupClass}>
-          <GoldWord>{t('events.titlePrime')}</GoldWord> {t('events.titleRest')}
+          {getLocale() === 'pl' ? (
+            <>
+              {t('events.titleRest')} <GoldWord>{t('events.titlePrime')}</GoldWord>
+            </>
+          ) : (
+            <>
+              <GoldWord>{t('events.titlePrime')}</GoldWord> {t('events.titleRest')}
+            </>
+          )}
         </h2>
         <p className={`${lockupToSupportClass} ${supportClass}`}>{t('events.support')}</p>
       </header>

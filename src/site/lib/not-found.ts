@@ -1,6 +1,6 @@
 /** Static 404 document. Vercel serves dist/404.html with status 404. */
 
-import { t } from '../copy/translate.ts'
+import { localePath, setLocale, t, type Locale } from '../copy/translate.ts'
 
 function attr(value: string) {
   return value
@@ -9,23 +9,38 @@ function attr(value: string) {
     .replaceAll('<', '&lt;')
 }
 
+function copy() {
+  return {
+    title: attr(t('notFound.title')),
+    code: attr(t('notFound.code')),
+    heading: attr(t('notFound.heading')),
+    support: attr(t('notFound.support')),
+    home: attr(t('notFound.home')),
+    mark: attr(t('common.prime')),
+    lang: attr(t('meta.lang')),
+    path: localePath(),
+  }
+}
+
+function localeCopy(locale: Locale) {
+  setLocale(locale)
+  return copy()
+}
+
 export function notFoundHtml() {
-  const title = attr(t('notFound.title'))
-  const code = attr(t('notFound.code'))
-  const heading = attr(t('notFound.heading'))
-  const support = attr(t('notFound.support'))
-  const home = attr(t('notFound.home'))
-  const mark = attr(t('common.prime'))
-  const lang = attr(t('meta.lang'))
+  const en = localeCopy('en')
+  const pl = localeCopy('pl')
+  setLocale('en')
+  const payload = JSON.stringify({ en, pl }).replaceAll('<', '\\u003c')
 
   return `<!doctype html>
-<html lang="${lang}" class="dark">
+<html lang="${en.lang}" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
     <meta name="robots" content="noindex" />
-    <title>${title}</title>
+    <title>${en.title}</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <style>
       @font-face {
@@ -34,6 +49,14 @@ export function notFoundHtml() {
         font-weight: 400;
         font-display: swap;
         src: url("/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Bebas Neue";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/bebas-neue-latin-ext-400-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
       }
       @font-face {
         font-family: "Barlow";
@@ -45,9 +68,25 @@ export function notFoundHtml() {
       @font-face {
         font-family: "Barlow";
         font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/barlow-latin-ext-400-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Barlow";
+        font-style: normal;
         font-weight: 500;
         font-display: swap;
         src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("/fonts/barlow-latin-ext-500-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
       }
       html { color-scheme: dark; }
       body {
@@ -127,11 +166,28 @@ export function notFoundHtml() {
     </style>
   </head>
   <body>
-    <a class="mark" href="/">${mark}</a>
-    <p class="code">${code}</p>
-    <h1>${heading}</h1>
-    <p>${support}</p>
-    <a class="home" href="/">${home}</a>
+    <a class="mark" id="nf-mark" href="${en.path}">${en.mark}</a>
+    <p class="code">${en.code}</p>
+    <h1 id="nf-heading">${en.heading}</h1>
+    <p id="nf-support">${en.support}</p>
+    <a class="home" id="nf-home" href="${en.path}">${en.home}</a>
+    <script type="application/json" id="nf-copy">${payload}</script>
+    <script>
+      (function () {
+        var path = location.pathname;
+        if (path !== "/pl" && path.indexOf("/pl/") !== 0) return;
+        var pack = JSON.parse(document.getElementById("nf-copy").textContent);
+        var copy = pack.pl;
+        document.documentElement.lang = copy.lang;
+        document.title = copy.title;
+        document.getElementById("nf-mark").setAttribute("href", copy.path);
+        document.getElementById("nf-heading").textContent = copy.heading;
+        document.getElementById("nf-support").textContent = copy.support;
+        var home = document.getElementById("nf-home");
+        home.setAttribute("href", copy.path);
+        home.textContent = copy.home;
+      })();
+    </script>
   </body>
 </html>
 `

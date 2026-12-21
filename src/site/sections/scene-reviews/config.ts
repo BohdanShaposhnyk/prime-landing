@@ -29,7 +29,7 @@ export function googleHref(venueId: Review['venue']) {
 }
 
 /** Collective Google score for Mennica, Mokotów, and Wrocław. */
-export const GOOGLE_RATING = Number(t('reviews.score'))
+export const GOOGLE_RATING = Number(String(t('reviews.score')).replace(',', '.'))
 
 export const STAR_PATH =
   'M10 1.4 12.35 6.7l5.75.5-4.35 3.75 1.35 5.55L10 13.85 4.9 16.5l1.35-5.55L1.9 7.2l5.75-.5z'

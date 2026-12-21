@@ -8,6 +8,19 @@ import { useGoldShine } from '../../hooks/gold-shine'
 import { usePrefersReducedMotion } from '../../hooks/media'
 import { kickerClass, lockupClass, lockupToSupportClass, supportClass } from '../../lib/palette'
 
+function HeroKicker() {
+  const { t } = useTranslation()
+  const tail = t('hero.kickerTail')
+
+  return (
+    <>
+      {t('hero.kickerLead')}{' '}
+      <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>
+      {tail ? ` ${tail}` : null}
+    </>
+  )
+}
+
 export function HeroCopy({ shown = true }: { shown?: boolean }) {
   const { t } = useTranslation()
   const copyRef = useRef<HTMLDivElement>(null)
@@ -50,8 +63,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
             data-hero-extra=""
             className={`order-1 mb-3 sm:mb-4 ${kickerClass} ${quiet}`}
           >
-            {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
-            {t('hero.kickerTail')}
+            <HeroKicker />
           </p>
           <h1
             data-hero-extra=""
@@ -84,8 +96,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
       ) : (
         <div className="cs-hero-copy relative flex flex-col items-center text-center">
           <p className={`order-1 mb-3 sm:mb-4 ${kickerClass} opacity-0`}>
-            {t('hero.kickerLead')} <span className="text-[var(--cs-gold)] italic">{t('hero.kickerMark')}</span>{' '}
-            {t('hero.kickerTail')}
+            <HeroKicker />
           </p>
           <h1 className={`order-3 ${lockupToSupportClass} max-w-[36rem] ${supportClass} opacity-0`}>
             {t('hero.support')}

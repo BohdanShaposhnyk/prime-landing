@@ -4,6 +4,7 @@ import { InstagramIcon, TelegramIcon, TikTokIcon } from '../../components/icons'
 import { useTranslation } from '../../copy'
 import { useGoldShine } from '../../hooks/gold-shine'
 import { useWordmark, wordmarkAspect } from '../../hooks/wordmark'
+import { LanguageSwitch } from '../../components/language-switch'
 import { FOOTER_LINKS, scrollSnapPortTo } from '../../lib/nav'
 import { COMPANY_NAME, COMPANY_NIP, INSTAGRAMS, TIKTOK } from '../../lib/seo'
 import { VENUES } from '../../lib/venues'
@@ -242,6 +243,9 @@ export function BasementContacts({ reduced }: { reduced: boolean }) {
           </div>
         </div>
 
+        <div className="flex justify-center">
+          <LanguageSwitch />
+        </div>
         <p className="text-center font-[family-name:var(--cs-body)] text-[0.68rem] leading-snug text-balance text-[var(--cs-caption)] sm:text-[0.75rem]">
           {t('basement.copyright', { year: COPYRIGHT_YEAR, company: COMPANY_NAME, nip: COMPANY_NIP })}
         </p>
