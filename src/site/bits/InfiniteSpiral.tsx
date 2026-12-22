@@ -65,6 +65,8 @@ function cardFilter(level: number, gray: number, blur: number) {
 /** Perspective scale clamp. The front card is the larger of these. */
 const DEPTH_MIN = 0.72;
 const DEPTH_MAX = 1.45;
+const CARD_BORDER_ALPHA = 0.25;
+const CARD_SHADOW_ALPHA = 0.2;
 
 const InfiniteSpiral = ({
   items = [],
@@ -94,6 +96,8 @@ const InfiniteSpiral = ({
 }: InfiniteSpiralProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLAnchorElement | HTMLDivElement | null>>([]);
+  const grayRefs = useRef<Array<HTMLImageElement | null>>([]);
+  const dimRefs = useRef<Array<HTMLDivElement | null>>([]);
   const progressRef = useRef(0);
   const targetProgressRef = useRef(0);
   const autoSpeedRef = useRef(0);
@@ -121,6 +125,7 @@ const InfiniteSpiral = ({
     let previousTime = performance.now();
     let paintedProgress = Number.NaN;
     let paintedRaster = 0;
+    let paintedOrder = '';
     let bounds = root.getBoundingClientRect();
     const driven = Boolean(drivenProgressRef);
     const scrollEnabled = !driven && (animationMode === 'scroll' || animationMode === 'all');
@@ -137,6 +142,8 @@ const InfiniteSpiral = ({
     });
     let tabVisible = document.visibilityState !== 'hidden';
     visibleRef.current = intersectsSnapPort(root);
+    const pointerOn = normalizedItems.map(() => false);
+    const shadowLevel = normalizedItems.map(() => Number.NaN);
 
     const render = (time: number, force = false) => {
       if (!force && (!visibleRef.current || !tabVisible)) {
@@ -195,6 +202,7 @@ const InfiniteSpiral = ({
         root.style.setProperty('--spiral-radius', `${cardRadius * rasterScale}px`);
       }
 
+      const depths = new Array<number>(count);
       cardRefs.current.forEach((card, index) => {
         if (!card) return;
         const wrapped = modulo(index - progressRef.current + half, count) - half;
@@ -213,16 +221,65 @@ const InfiniteSpiral = ({
         const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
         const recede = 1 - focus;
         const blur = edgeBlur * smoothstep(0.35, 1, edge);
+        const level = 1 - dim * recede;
+        const gray = grayAmount * recede;
+        depths[index] = depth;
         if (rasterChanged) {
           card.style.borderWidth = `${rasterScale}px`;
-          card.style.boxShadow = `0 ${14 * rasterScale}px ${38 * rasterScale}px rgba(8,6,18,0.2)`;
+          shadowLevel[index] = Number.NaN;
         }
         card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale / rasterScale})`;
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = cardFilter(1 - dim * recede, grayAmount * recede, blur);
-        card.style.zIndex = String(Math.round(depth * 100000) + index);
-        card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+        card.style.visibility = opacity > 0.001 ? 'visible' : 'hidden';
+        const wantsPointer = opacity > 0.25;
+        if (pointerOn[index] !== wantsPointer) {
+          pointerOn[index] = wantsPointer;
+          card.style.pointerEvents = wantsPointer ? 'auto' : 'none';
+        }
+
+        const grayEl = grayRefs.current[index];
+        const dimEl = dimRefs.current[index];
+        if (blur > 0.01) {
+          const filter = cardFilter(level, gray, blur);
+          if (card.style.filter !== filter) card.style.filter = filter;
+          if (grayEl) {
+            grayEl.style.opacity = '0';
+            grayEl.style.visibility = 'hidden';
+          }
+          if (dimEl) dimEl.style.opacity = '0';
+          card.style.borderColor = '';
+        } else {
+          if (card.style.filter !== 'none') card.style.filter = 'none';
+          if (grayEl) {
+            const showGray = gray > 0.001;
+            grayEl.style.opacity = showGray ? gray.toFixed(3) : '0';
+            grayEl.style.visibility = showGray ? 'visible' : 'hidden';
+          }
+          if (dimEl) dimEl.style.opacity = level < 0.999 ? (1 - level).toFixed(3) : '0';
+          card.style.borderColor = `rgb(255 255 255 / ${(CARD_BORDER_ALPHA * level).toFixed(3)})`;
+        }
+
+        const nextShadow = Math.round(level * 50) / 50;
+        if (shadowLevel[index] !== nextShadow) {
+          shadowLevel[index] = nextShadow;
+          const shadowAlpha = (CARD_SHADOW_ALPHA * nextShadow).toFixed(3);
+          card.style.boxShadow = `0 ${14 * rasterScale}px ${38 * rasterScale}px rgba(8,6,18,${shadowAlpha})`;
+        }
       });
+
+      const order = depths
+        .map((depth, index) => ({ depth, index }))
+        .sort((a, b) => a.depth - b.depth || a.index - b.index)
+        .map(slot => slot.index)
+        .join(',');
+      if (order !== paintedOrder) {
+        paintedOrder = order;
+        order.split(',').forEach((raw, rank) => {
+          const card = cardRefs.current[Number(raw)];
+          if (card) card.style.zIndex = String(rank + 1);
+        });
+      }
+
       if (!moving || !visibleRef.current || !tabVisible) {
         frameId = 0;
         return;
@@ -337,7 +394,40 @@ const InfiniteSpiral = ({
   };
 
   const itemClassName =
-    'absolute left-1/2 top-1/2 block h-[var(--spiral-height)] w-[var(--spiral-width)] overflow-hidden rounded-[var(--spiral-radius)] border border-white/25 bg-white/10 shadow-[0_14px_38px_rgba(8,6,18,0.2)] [backface-visibility:hidden] [transform-style:preserve-3d] [will-change:transform,opacity,filter] motion-reduce:transition-none';
+    'absolute left-1/2 top-1/2 block h-[var(--spiral-height)] w-[var(--spiral-width)] overflow-hidden rounded-[var(--spiral-radius)] border border-white/25 bg-white/10 shadow-[0_14px_38px_rgba(8,6,18,0.2)] [backface-visibility:hidden] [will-change:transform,opacity] motion-reduce:transition-none';
+
+  const cardImages = (item: NormalizedItem, index: number) => (
+    <>
+      <img
+        className="absolute inset-0 block h-full w-full select-none object-center"
+        src={item.src}
+        alt={item.alt}
+        loading={index < 6 ? 'eager' : 'lazy'}
+        draggable={false}
+        style={imageStyle}
+      />
+      <img
+        ref={node => {
+          grayRefs.current[index] = node;
+        }}
+        className="pointer-events-none absolute inset-0 block h-full w-full select-none object-center"
+        src={item.src}
+        alt=""
+        aria-hidden
+        loading={index < 6 ? 'eager' : 'lazy'}
+        draggable={false}
+        style={{ ...imageStyle, filter: 'grayscale(1)', opacity: 0, visibility: 'hidden' }}
+      />
+      <div
+        ref={node => {
+          dimRefs.current[index] = node;
+        }}
+        className="pointer-events-none absolute inset-0 bg-black"
+        style={{ opacity: 0 }}
+        aria-hidden
+      />
+    </>
+  );
 
   return (
     <div
@@ -377,16 +467,7 @@ const InfiniteSpiral = ({
     >
       <div className="absolute inset-0 [transform-style:preserve-3d]" role="list" aria-label={finite ? t('common.spiralGallery') : t('common.infiniteSpiral')}>
         {normalizedItems.map((item, index) => {
-          const content = (
-            <img
-              className="absolute inset-0 block h-full w-full select-none object-center"
-              src={item.src}
-              alt={item.alt}
-              loading={index < 6 ? 'eager' : 'lazy'}
-              draggable={false}
-              style={imageStyle}
-            />
-          );
+          const content = cardImages(item, index);
 
           return item.href ? (
             <a
