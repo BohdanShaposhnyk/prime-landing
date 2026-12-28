@@ -110,7 +110,7 @@ export function SiteHeader({
           </a>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <HeaderVenues />
-            <LanguageSwitch className="hidden sm:flex" />
+            <LanguageSwitch className="ml-1 hidden sm:flex" />
             <button
               type="button"
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--cs-ice)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cs-ice)]"
@@ -142,7 +142,7 @@ export function SiteHeader({
               </li>
             ))}
             <li className="sm:hidden">
-              <LanguageSwitch className="flex px-3 py-2" />
+              <LanguageSwitch className="inline-flex flex-col items-start px-3 py-2" inline />
             </li>
           </ul>
         </nav>

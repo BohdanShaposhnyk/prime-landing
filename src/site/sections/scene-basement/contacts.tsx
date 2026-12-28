@@ -256,7 +256,7 @@ export function BasementContacts({ reduced }: { reduced: boolean }) {
         </div>
 
         <div className="flex justify-center">
-          <LanguageSwitch />
+          <LanguageSwitch drop="up" />
         </div>
         <p className="text-center font-[family-name:var(--cs-body)] text-[0.68rem] leading-snug text-balance text-[var(--cs-caption)] sm:text-[0.75rem]">
           {t('basement.copyright', { year: COPYRIGHT_YEAR, company: COMPANY_NAME, nip: COMPANY_NIP })}
