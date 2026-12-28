@@ -272,8 +272,8 @@ export function assertCrawlMarkup(html: string) {
   }
   const foreign =
     getLocale() === 'pl'
-      ? 'Gaming Lounge & Entertainment in Warsaw and Wrocław'
-      : 'Lokal gamingowy i rozrywka w Warszawie i Wrocławiu'
+      ? 'Prime gaming clubs in Warsaw and Wrocław'
+      : 'Kluby gamingowe Prime w Warszawie i we Wrocławiu'
   if (html.includes(foreign)) {
     throw new Error(`Crawlable HTML contains the other locale: ${foreign}`)
   }
@@ -296,8 +296,8 @@ export function assertVenueMarkup(html: string, id: VenueSlug) {
   }
   const foreign =
     getLocale() === 'pl'
-      ? 'Gaming Lounge & Entertainment in Warsaw and Wrocław'
-      : 'Lokal gamingowy i rozrywka w Warszawie i Wrocławiu'
+      ? 'Prime gaming clubs in Warsaw and Wrocław'
+      : 'Kluby gamingowe Prime w Warszawie i we Wrocławiu'
   if (html.includes(foreign)) {
     throw new Error(`Venue HTML for ${id} contains the other locale`)
   }

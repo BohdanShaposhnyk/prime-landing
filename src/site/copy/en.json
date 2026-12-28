@@ -11,6 +11,7 @@
     "regularRate": "100%",
     "packRate": "77%",
     "hourFrom": "9",
+    "freeHours": "2",
     "currency": "zł",
     "hours": "16:00-03:00"
   },
@@ -43,7 +44,7 @@
     "polish": "Polski"
   },
   "seo": {
-    "title": "Prime Lounge - Gaming, Karaoke, Cinema & Bar — Warsaw, Wrocław",
+    "title": "Gaming Club Prime – Warsaw and Wrocław | PC, PS5, karaoke",
     "description": "Discover Prime Lounge in Warsaw (Mennica, Mokotów) & Wrocław. Enjoy gaming PCs & PS5, karaoke, private cinema rooms, and a bar. Visit us tonight!"
   },
   "notFound": {
@@ -67,7 +68,7 @@
     "kickerMark": "NAVI",
     "kickerTail": "partner",
     "heading": "enter your prime",
-    "support": "Gaming Lounge & Entertainment in Warsaw and Wrocław",
+    "support": "Prime gaming clubs in Warsaw and Wrocław",
     "mark": "PRIME"
   },
   "zones": {
@@ -81,7 +82,7 @@
       },
       "sim": {
         "word": "SIM RACING",
-        "line": "Motorsport simulators.",
+        "line": "Motorsport simulators, only at Prime Mokotów.",
         "alt": "Sim racing"
       },
       "bar": {
@@ -126,9 +127,9 @@
     "items": [
       {
         "id": "hour",
-        "figure": "1",
+        "figure": "{freeHours}",
         "unit": "h",
-        "line": "Your first hour is free."
+        "line": "Your first {freeHours} hours are free."
       },
       {
         "id": "cashback",
@@ -290,7 +291,7 @@
     "support": "Before you book a night.",
     "club": {
       "q": "How do I activate the club?",
-      "a": "Open SENET and enter club code <em>“{clubCode}”</em>. New guests get the first hour free."
+      "a": "Open SENET and enter club code <em>“{clubCode}”</em>. New guests get the first {freeHours} hours free."
     },
     "book": {
       "q": "How do I book a PC or a room?",
@@ -306,7 +307,7 @@
     },
     "deals": {
       "q": "What discounts are on?",
-      "a": "New guests get the first hour free. Cashback goes up to <em>{cashbackRate}</em>. Regular guests save up to <em>{regularRate}</em>, and hour packages up to <em>{packRate}</em>. PC time starts from <em>{hourFrom} {currency}</em> an hour. Birthdays get <em>{birthdayAmount} {currency}</em>. Try your luck and the venue pays the bill. Students get <em>{studentRate}</em> off with a valid student card."
+      "a": "New guests get the first {freeHours} hours free. Cashback goes up to <em>{cashbackRate}</em>. Regular guests save up to <em>{regularRate}</em>, and hour packages up to <em>{packRate}</em>. PC time starts from <em>{hourFrom} {currency}</em> an hour. Birthdays get <em>{birthdayAmount} {currency}</em>. Try your luck and the venue pays the bill. Students get <em>{studentRate}</em> off with a valid student card."
     },
     "pay": {
       "q": "Where are you, and how do I pay?",
@@ -323,7 +324,7 @@
     "titleLead": "Ready when",
     "titleTail": "you are",
     "label": "Ready when you are",
-    "body": "SENET is the partner app for Prime. New guests get their <em>first hour free</em>. Use code <em>“{clubCode}”</em> to activate your account.",
+    "body": "SENET is the partner app for Prime. New guests get their <em>first {freeHours} hours free</em>. Use code <em>“{clubCode}”</em> to activate your account.",
     "appStore": "Download on the App Store",
     "playStore": "Get it on Google Play",
     "phoneAlt": "SENET, the partner app, on iPhone"
@@ -353,9 +354,9 @@
       "street": "Waliców 11",
       "city": "Warsaw",
       "phoneLabel": "+48 530 811 888",
-      "seoTitle": "Prime Mennica — Gaming Lounge at Waliców 11, Wola",
-      "seoDescription": "Prime Mennica at Waliców 11 in Wola, Warsaw. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 811 888.",
-      "lead": "Prime Mennica is the Wola lounge at Waliców 11. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor. This club's desk is +48 530 811 888."
+      "seoTitle": "Prime Mennica – gaming club Warsaw, Waliców 11",
+      "seoDescription": "Prime Mennica at Waliców 11 in Wola. PC rooms, PS5, karaoke, a private cinema, and a bar with a kitchen.",
+      "lead": "Gaming club in Wola. PC rooms for 1, 2, 4, or 5, PS5, karaoke, a private cinema, and a bar with a kitchen, all in one lounge."
     },
     "mokotow": {
       "shortName": "Mokotów",
@@ -363,9 +364,9 @@
       "street": "Wincentego Rzymowskiego 53",
       "city": "Warsaw",
       "phoneLabel": "+48 530 822 888",
-      "seoTitle": "Prime Mokotów — Gaming Lounge at Rzymowskiego 53, Mokotów",
-      "seoDescription": "Prime Mokotów at Wincentego Rzymowskiego 53 in Mokotów, Warsaw. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 822 888.",
-      "lead": "Prime Mokotów is the south-Warsaw lounge at Wincentego Rzymowskiego 53, in Mokotów. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor. This club's desk is +48 530 822 888."
+      "seoTitle": "Prime Mokotów – gaming club and simulators, Warsaw",
+      "seoDescription": "Prime Mokotów at Wincentego Rzymowskiego 53. Motorsport simulators, PCs, PS5, karaoke, cinema, and a bar.",
+      "lead": "Gaming club in Mokotów, with motorsport simulators. PC rooms, PS5, karaoke, a private cinema, and a bar with a kitchen."
     },
     "wroclaw": {
       "shortName": "Opera",
@@ -373,9 +374,9 @@
       "street": "Plac Teatralny 6-8",
       "city": "Wrocław",
       "phoneLabel": "+48 530 881 888",
-      "seoTitle": "Prime Wrocław — Gaming Lounge on Plac Teatralny, by the Opera",
-      "seoDescription": "Prime Wrocław at Plac Teatralny 6-8, on the square by the Opera. Gaming PCs, PS5, karaoke, a private cinema, and a bar. Call +48 530 881 888.",
-      "lead": "Prime Wrocław is the lounge at Plac Teatralny 6-8, on the square in front of the Opera. It is the Wrocław club, with its own desk on +48 530 881 888 and its own Instagram, @prime_wroclaw. Gaming PCs and PS5, karaoke, a private cinema, and the bar are on this floor."
+      "seoTitle": "Prime Wrocław – gaming club and karaoke by the Opera",
+      "seoDescription": "Prime Wrocław at Plac Teatralny 6-8, by the Opera. Karaoke, PCs, PS5, a private cinema, and a bar with a kitchen.",
+      "lead": "Gaming club and karaoke by the Opera. A private karaoke room, PCs, PS5, cinema, and a bar with a kitchen in central Wrocław."
     }
   }
 }

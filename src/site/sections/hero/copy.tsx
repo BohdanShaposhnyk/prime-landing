@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import SplitText from '@/site/bits/SplitText'
 import { gsap, useGSAP } from '@/site/lib/gsap'
 import { BookNightButton } from '../../components/book-night'
@@ -27,6 +27,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
   const copyRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
   const goldLive = useGoldShine(copyRef)
+  const [revealed, setRevealed] = useState(false)
 
   useGSAP(
     () => {
@@ -34,6 +35,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
       if (!root || reduced || !shown) return
       const extras = root.querySelectorAll<HTMLElement>('[data-hero-extra]')
       if (!extras.length) return
+      setRevealed(true)
       gsap.fromTo(
         extras,
         { opacity: 0, y: 14 },
@@ -50,7 +52,7 @@ export function HeroCopy({ shown = true }: { shown?: boolean }) {
     { scope: copyRef, dependencies: [reduced, shown] },
   )
 
-  const quiet = reduced ? '' : 'opacity-0'
+  const quiet = reduced || revealed ? '' : 'opacity-0'
   const SupportTag = useVenueSlug() ? 'p' : 'h1'
 
   return (
