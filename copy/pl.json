@@ -11,6 +11,7 @@
     "regularRate": "100%",
     "packRate": "77%",
     "hourFrom": "9",
+    "freeHours": "2",
     "currency": "zł",
     "hours": "16:00–03:00"
   },
@@ -43,7 +44,7 @@
     "polish": "Polski"
   },
   "seo": {
-    "title": "Prime Lounge - Gaming, karaoke, kino i bar — Warszawa, Wrocław",
+    "title": "Klub gamingowy Prime – Warszawa i Wrocław | PC, PS5, karaoke",
     "description": "Prime Lounge w Warszawie (Mennica, Mokotów) i Wrocławiu. Gamingowe PC i PS5, karaoke, prywatne sale kinowe i bar. Wpadnij dziś wieczorem!"
   },
   "notFound": {
@@ -67,7 +68,7 @@
     "kickerMark": "NAVI",
     "kickerTail": "",
     "heading": "enter your prime",
-    "support": "Lokal gamingowy i rozrywka w Warszawie i Wrocławiu",
+    "support": "Kluby gamingowe Prime w Warszawie i we Wrocławiu",
     "mark": "PRIME"
   },
   "zones": {
@@ -81,7 +82,7 @@
       },
       "sim": {
         "word": "SIM RACING",
-        "line": "Symulatory wyścigowe.",
+        "line": "Symulatory wyścigowe, tylko w Prime Mokotów.",
         "alt": "Sim racing"
       },
       "bar": {
@@ -126,9 +127,9 @@
     "items": [
       {
         "id": "hour",
-        "figure": "1",
+        "figure": "{freeHours}",
         "unit": "h",
-        "line": "Pierwsza godzina gratis."
+        "line": "Pierwsze {freeHours} godziny gratis."
       },
       {
         "id": "cashback",
@@ -290,7 +291,7 @@
     "support": "Zanim zarezerwujesz.",
     "club": {
       "q": "Jak aktywować konto?",
-      "a": "Otwórz SENET i wpisz kod klubu <em>„{clubCode}”</em>. Nowi goście dostają pierwszą godzinę gratis."
+      "a": "Otwórz SENET i wpisz kod klubu <em>„{clubCode}”</em>. Nowi goście dostają pierwsze {freeHours} godziny gratis."
     },
     "book": {
       "q": "Jak zarezerwować PC albo pokój?",
@@ -306,7 +307,7 @@
     },
     "deals": {
       "q": "Jakie są zniżki?",
-      "a": "Nowi goście dostają pierwszą godzinę gratis. Cashback sięga <em>{cashbackRate}</em>. Stali goście oszczędzają do <em>{regularRate}</em>, a pakiety godzin do <em>{packRate}</em>. PC zaczyna się od <em>{hourFrom} {currency}</em> za godzinę. W urodziny wpada <em>{birthdayAmount} {currency}</em>. Spróbuj szczęścia, a lokal opłaci rachunek. Studenci z ważną legitymacją mają <em>{studentRate}</em> zniżki."
+      "a": "Nowi goście dostają pierwsze {freeHours} godziny gratis. Cashback sięga <em>{cashbackRate}</em>. Stali goście oszczędzają do <em>{regularRate}</em>, a pakiety godzin do <em>{packRate}</em>. PC zaczyna się od <em>{hourFrom} {currency}</em> za godzinę. W urodziny wpada <em>{birthdayAmount} {currency}</em>. Spróbuj szczęścia, a lokal opłaci rachunek. Studenci z ważną legitymacją mają <em>{studentRate}</em> zniżki."
     },
     "pay": {
       "q": "Gdzie jesteście i jak zapłacić?",
@@ -323,7 +324,7 @@
     "titleLead": "Gotowi,",
     "titleTail": "kiedy chcesz",
     "label": "Gotowi, kiedy chcesz",
-    "body": "SENET to partnerska aplikacja Prime. Nowi goście dostają <em>pierwszą godzinę gratis</em>. Wpisz kod <em>„{clubCode}”</em>, aby aktywować konto.",
+    "body": "SENET to partnerska aplikacja Prime. Nowi goście dostają <em>pierwsze {freeHours} godziny gratis</em>. Wpisz kod <em>„{clubCode}”</em>, aby aktywować konto.",
     "appStore": "Pobierz w App Store",
     "playStore": "Pobierz z Google Play",
     "phoneAlt": "SENET, partnerska aplikacja, na iPhonie"
@@ -353,9 +354,9 @@
       "street": "Waliców 11",
       "city": "Warszawa",
       "phoneLabel": "+48 530 811 888",
-      "seoTitle": "Prime Mennica — lounge gamingowy, Waliców 11, Wola",
-      "seoDescription": "Prime Mennica przy ul. Waliców 11 na Woli w Warszawie. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 811 888.",
-      "lead": "Prime Mennica to lounge na Woli, przy ul. Waliców 11. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar. Recepcja tego lokalu: +48 530 811 888."
+      "seoTitle": "Prime Mennica – klub gamingowy Warszawa, Waliców 11",
+      "seoDescription": "Prime Mennica przy ul. Waliców 11 na Woli. Pokoje PC, PS5, karaoke, prywatne kino i bar z kuchnią.",
+      "lead": "Klub gamingowy na Woli. Pokoje PC na 1, 2, 4 lub 5 osób, PS5, karaoke, prywatne kino i bar z kuchnią w jednym lokalu."
     },
     "mokotow": {
       "shortName": "Mokotów",
@@ -363,9 +364,9 @@
       "street": "Wincentego Rzymowskiego 53",
       "city": "Warszawa",
       "phoneLabel": "+48 530 822 888",
-      "seoTitle": "Prime Mokotów — lounge gamingowy, Rzymowskiego 53",
-      "seoDescription": "Prime Mokotów przy ul. Wincentego Rzymowskiego 53 na Mokotowie. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 822 888.",
-      "lead": "Prime Mokotów to południowowarszawski lounge przy ul. Wincentego Rzymowskiego 53, na Mokotowie. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar. Recepcja tego lokalu: +48 530 822 888."
+      "seoTitle": "Prime Mokotów – klub gamingowy i symulatory, Warszawa",
+      "seoDescription": "Prime Mokotów przy ul. Wincentego Rzymowskiego 53. Symulatory wyścigowe, PC, PS5, karaoke, kino i bar.",
+      "lead": "Klub gamingowy na Mokotowie, z symulatorami wyścigowymi. Pokoje PC, PS5, karaoke, prywatne kino i bar z kuchnią."
     },
     "wroclaw": {
       "shortName": "Opera",
@@ -373,9 +374,9 @@
       "street": "Plac Teatralny 6–8",
       "city": "Wrocław",
       "phoneLabel": "+48 530 881 888",
-      "seoTitle": "Prime Wrocław — lounge gamingowy na placu Teatralnym, przy Operze",
-      "seoDescription": "Prime Wrocław na placu Teatralnym 6–8, na skwerze przed Operą. Gamingowe PC, PS5, karaoke, prywatne kino i bar. Zadzwoń: +48 530 881 888.",
-      "lead": "Prime Wrocław to lounge na placu Teatralnym 6–8, na skwerze przed Operą. To wrocławski lokal, z własną recepcją +48 530 881 888 i własnym Instagramem @prime_wroclaw. Na tej sali są gamingowe PC i PS5, karaoke, prywatne kino i bar."
+      "seoTitle": "Prime Wrocław – klub gamingowy i karaoke przy Operze",
+      "seoDescription": "Prime Wrocław na pl. Teatralnym 6–8, przy Operze. Karaoke, PC, PS5, prywatne kino i bar z kuchnią.",
+      "lead": "Klub gamingowy i karaoke przy Operze. Prywatny pokój karaoke, PC, PS5, kino i bar z kuchnią w centrum Wrocławia."
     }
   }
 }
